@@ -15,7 +15,7 @@ public class ServicoCliente {
         try {
             java.util.List<Cliente> retorno = new ArrayList<Cliente>();
             Connection c = Conexao.obeterConexao();
-            String sql = "SELECT * FROM janio.aluno";
+            String sql = "SELECT * FROM interdisciplinarJBT.cliente";
             PreparedStatement consulta = c.prepareStatement(sql);
             ResultSet resultado = consulta.executeQuery();
 
@@ -37,7 +37,7 @@ public class ServicoCliente {
     public void gravarCliente(Cliente dados) {
         try {
             Connection c = Conexao.obeterConexao();
-            String sql = "INSERT INTO janio.aluno(nome,email,endereco,telefone,cpf)"
+            String sql = "INSERT INTO interdisciplinarJBT.cliente(nome, cpf, endereco, email, telefone)"
                     + " VALUES (?,?,?,?,?)";
             PreparedStatement insercao = c.prepareStatement(sql);
             insercao.setString(1, dados.getNome());

@@ -54,6 +54,11 @@ public class Cliente {
     public void setCpf(String Cpf) {
         this.Cpf = Cpf;
     }
+
+    @Override
+    public String toString() {
+        return "Cliente: " + nome + " | Cpf: " + Cpf + " | endereco: " + endereco + " | email: " + email + " | telefone: " + telefone;
+    }
     
     
     
