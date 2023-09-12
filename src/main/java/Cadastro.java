@@ -39,7 +39,6 @@ public class Cadastro extends javax.swing.JFrame {
         emailtxt = new javax.swing.JTextField();
         telefonetxt = new javax.swing.JTextField();
         cadastrarBtn = new javax.swing.JButton();
-        consultarBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -75,13 +74,6 @@ public class Cadastro extends javax.swing.JFrame {
             }
         });
 
-        consultarBtn.setText("CONSULTAR");
-        consultarBtn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                consultarBtnActionPerformed(evt);
-            }
-        });
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -90,8 +82,6 @@ public class Cadastro extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(consultarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(cadastrarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(layout.createSequentialGroup()
@@ -149,9 +139,7 @@ public class Cadastro extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(telefonetxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(64, 64, 64)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cadastrarBtn)
-                    .addComponent(consultarBtn))
+                .addComponent(cadastrarBtn)
                 .addContainerGap(93, Short.MAX_VALUE))
         );
 
@@ -173,12 +161,6 @@ public class Cadastro extends javax.swing.JFrame {
         sc.gravarCliente(dados);
         
     }//GEN-LAST:event_cadastrarBtnActionPerformed
-
-    private void consultarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarBtnActionPerformed
-        
-        ServicoCliente sc = new ServicoCliente();
-        sc.consultarCliente();
-    }//GEN-LAST:event_consultarBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -217,7 +199,6 @@ public class Cadastro extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cadastrarBtn;
-    private javax.swing.JButton consultarBtn;
     private javax.swing.JTextField cpftxt;
     private javax.swing.JTextField emailtxt;
     private javax.swing.JTextField enderecotxt;
