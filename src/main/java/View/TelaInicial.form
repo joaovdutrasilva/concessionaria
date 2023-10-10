@@ -101,11 +101,6 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel1">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\0068950\Downloads\VW_Voyage_GL (2).png"/>
-            </Property>
-          </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="consultarBtn">
           <Properties>

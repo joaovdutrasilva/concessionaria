@@ -1,4 +1,7 @@
+package Servicos;
 
+import Model.Cliente;
+import Conexao.Conexao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,7 +16,7 @@ public class ServicoCliente {
     public List<Cliente> consultarCliente() {
 
         try {
-            java.util.List<Cliente> retorno = new ArrayList<Cliente>();
+            java.util.List<Cliente> retorno = new ArrayList<>();
             Connection c = Conexao.obeterConexao();
             String sql = "SELECT * FROM interdisciplinarJBT.cliente";
             PreparedStatement consulta = c.prepareStatement(sql);

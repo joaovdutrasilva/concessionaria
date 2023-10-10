@@ -1,6 +1,7 @@
+package Model;
 
 public class Cliente {
-    
+
     private String nome;
     private String Cpf;
     private String endereco;
@@ -14,7 +15,7 @@ public class Cliente {
         this.email = email;
         this.telefone = telefone;
     }
-    
+
     public String getNome() {
         return nome;
     }
@@ -59,8 +60,4 @@ public class Cliente {
     public String toString() {
         return "Cliente: " + nome + " | Cpf: " + Cpf + " | endereco: " + endereco + " | email: " + email + " | telefone: " + telefone;
     }
-    
-    
-    
-    
 }
