@@ -27,8 +27,9 @@ public class Cadastro extends javax.swing.JFrame {
         cadastrarBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(102, 102, 102));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI Light", 1, 24)); // NOI18N
         jLabel1.setText("CADASTRO");
 
         jLabel2.setText("Nome:");
@@ -85,7 +86,7 @@ public class Cadastro extends javax.swing.JFrame {
                                         .addComponent(enderecotxt)
                                         .addComponent(emailtxt)
                                         .addComponent(telefonetxt)))))))
-                .addContainerGap(175, Short.MAX_VALUE))
+                .addContainerGap(242, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -114,7 +115,7 @@ public class Cadastro extends javax.swing.JFrame {
                     .addComponent(telefonetxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(64, 64, 64)
                 .addComponent(cadastrarBtn)
-                .addContainerGap(93, Short.MAX_VALUE))
+                .addContainerGap(129, Short.MAX_VALUE))
         );
 
         pack();
