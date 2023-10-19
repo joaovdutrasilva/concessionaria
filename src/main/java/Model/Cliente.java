@@ -7,13 +7,15 @@ public class Cliente {
     private String endereco;
     private String email;
     private String telefone;
+    private String senha;
 
-    public Cliente(String nome, String Cpf, String endereco, String email, String telefone) {
+    public Cliente(String nome, String Cpf, String endereco, String email, String telefone, String senha) {
         this.nome = nome;
         this.Cpf = Cpf;
         this.endereco = endereco;
         this.email = email;
         this.telefone = telefone;
+        this.senha = senha;
     }
 
     public String getNome() {
@@ -34,6 +36,14 @@ public class Cliente {
 
     public String getTelefone() {
         return telefone;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 
     public void setEndereco(String endereco) {
