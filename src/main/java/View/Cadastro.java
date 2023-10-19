@@ -141,12 +141,16 @@ public class Cadastro extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void cadastrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarBtnActionPerformed
-        Cliente dados = new Cliente(nometxt.getText(), cpftxt.getText(), enderecotxt.getText(), emailtxt.getText(), telefonetxt.getText(), senhaTxt.getText());
-        ServicoCliente sc = new ServicoCliente();
-        sc.gravarCliente(dados);
-        framePrincipal.trocaPainel("tela inicial", null);
+        if (nometxt.getText().equalsIgnoreCase("") && cpftxt.getText().equalsIgnoreCase("") && emailtxt.getText().equalsIgnoreCase("")
+                && telefonetxt.getText().equalsIgnoreCase("") && senhaTxt.getText().equalsIgnoreCase("")) {
+            JOptionPane.showMessageDialog(this, "Erro no cadastro", "Informações inválidas", JOptionPane.ERROR_MESSAGE);
+        } else {
+            Cliente dados = new Cliente(nometxt.getText(), cpftxt.getText(), enderecotxt.getText(), emailtxt.getText(), telefonetxt.getText(), senhaTxt.getText());
+            ServicoCliente sc = new ServicoCliente();
+            sc.gravarCliente(dados);
+            framePrincipal.trocaPainel("tela inicial", null);
+        }
     }//GEN-LAST:event_cadastrarBtnActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cadastrarBtn;
