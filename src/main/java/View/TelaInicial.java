@@ -60,7 +60,7 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("EMAIL");
 
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\0068950\\Pictures\\imagens Interdisciplinar\\VW_Voyage_GL_monocromático_1994___Cartoon_feito_para__dionataazolini__Obrigado_pela_-removebg.png")); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\0068950\\Documents\\NetBeansProjects\\interdisciplinar\\voyageGL.png")); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
