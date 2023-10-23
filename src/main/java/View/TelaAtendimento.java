@@ -3,8 +3,10 @@ package View;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.util.Hashtable;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
 
 public class TelaAtendimento extends javax.swing.JFrame {
     
@@ -138,7 +140,9 @@ public class TelaAtendimento extends javax.swing.JFrame {
     }
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        // TODO add your handling code here:
+        framePrincipal framePrincipal = new framePrincipal();
+        framePrincipal.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
