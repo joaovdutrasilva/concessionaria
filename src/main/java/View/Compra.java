@@ -43,6 +43,11 @@ public class Compra extends javax.swing.JPanel {
                 pesquisarTxtMouseClicked(evt);
             }
         });
+        pesquisarTxt.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pesquisarTxtActionPerformed(evt);
+            }
+        });
 
         pesquisarBtn.setBackground(new java.awt.Color(204, 204, 204));
         pesquisarBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -196,6 +201,10 @@ public class Compra extends javax.swing.JPanel {
     private void pesquisarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarBtnActionPerformed
         
     }//GEN-LAST:event_pesquisarBtnActionPerformed
+
+    private void pesquisarTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarTxtActionPerformed
+        pesquisarTxt.setText("");
+    }//GEN-LAST:event_pesquisarTxtActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBox chevoCheck;
