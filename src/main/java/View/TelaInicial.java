@@ -19,7 +19,7 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         senhaTxt = new javax.swing.JPasswordField();
         redefinirSenhaLabel = new javax.swing.JLabel();
-        loginBtn = new javax.swing.JButton();
+        entrarBtn = new javax.swing.JButton();
         cadastrarBtn = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         emailTxt = new javax.swing.JTextField();
@@ -47,10 +47,10 @@ public class TelaInicial extends javax.swing.JPanel {
             }
         });
 
-        loginBtn.setText("ENTRAR");
-        loginBtn.addActionListener(new java.awt.event.ActionListener() {
+        entrarBtn.setText("ENTRAR");
+        entrarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                loginBtnActionPerformed(evt);
+                entrarBtnActionPerformed(evt);
             }
         });
 
@@ -79,7 +79,7 @@ public class TelaInicial extends javax.swing.JPanel {
                     .addComponent(jLabel6)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(cadastrarBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(loginBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(entrarBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel1)
                             .addComponent(jLabel4)
@@ -106,7 +106,7 @@ public class TelaInicial extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(redefinirSenhaLabel)
                 .addGap(45, 45, 45)
-                .addComponent(loginBtn)
+                .addComponent(entrarBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cadastrarBtn)
                 .addGap(143, 143, 143))
@@ -157,7 +157,7 @@ public class TelaInicial extends javax.swing.JPanel {
 
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
-    private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
+    private void entrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarBtnActionPerformed
         ServicoCliente servico = new ServicoCliente();
         boolean verificacao = servico.verificaLogin(emailTxt.getText(), senhaTxt.getText());
         emailTxt.setText("");
@@ -170,7 +170,7 @@ public class TelaInicial extends javax.swing.JPanel {
         } else {
             JOptionPane.showMessageDialog(this, "Erro no Login");
         }
-    }//GEN-LAST:event_loginBtnActionPerformed
+    }//GEN-LAST:event_entrarBtnActionPerformed
 
     private void cadastrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarBtnActionPerformed
         framePrincipal.trocaPainel("cadastrar", null);
@@ -180,6 +180,7 @@ public class TelaInicial extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cadastrarBtn;
     private javax.swing.JTextField emailTxt;
+    private javax.swing.JButton entrarBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -187,7 +188,6 @@ public class TelaInicial extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JButton loginBtn;
     private javax.swing.JLabel redefinirSenhaLabel;
     private javax.swing.JPasswordField senhaTxt;
     // End of variables declaration//GEN-END:variables
