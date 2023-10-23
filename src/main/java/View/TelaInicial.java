@@ -1,6 +1,8 @@
 package View;
 
 import Servicos.ServicoCliente;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -8,7 +10,9 @@ import javax.swing.SwingUtilities;
 public class TelaInicial extends javax.swing.JPanel {
 
     public TelaInicial() {
+        
         initComponents();
+
     }
 
     @SuppressWarnings("unchecked")
@@ -27,7 +31,7 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         emailTxt = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        voyageLabel = new javax.swing.JLabel();
 
         jLabel5.setText("jLabel5");
 
@@ -117,7 +121,7 @@ public class TelaInicial extends javax.swing.JPanel {
                 .addGap(143, 143, 143))
         );
 
-        jLabel8.setIcon(new javax.swing.ImageIcon("C:\\Users\\0068950\\Pictures\\VW_Voyage_GL.png")); // NOI18N
+        voyageLabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\0068950\\Pictures\\VW_Voyage_GL.png")); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -133,7 +137,7 @@ public class TelaInicial extends javax.swing.JPanel {
                         .addComponent(jLabel3))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel8)))
+                        .addComponent(voyageLabel)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -147,7 +151,7 @@ public class TelaInicial extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel8)
+                        .addComponent(voyageLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel2)
                         .addGap(0, 36, Short.MAX_VALUE)))
@@ -156,7 +160,7 @@ public class TelaInicial extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void redefinirSenhaLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_redefinirSenhaLabelMouseClicked
-
+        framePrincipal.trocaPainel("cadastrar", null);
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
     private void entrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarBtnActionPerformed
@@ -191,9 +195,9 @@ public class TelaInicial extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel redefinirSenhaLabel;
     private javax.swing.JPasswordField senhaTxt;
+    private javax.swing.JLabel voyageLabel;
     // End of variables declaration//GEN-END:variables
 }
