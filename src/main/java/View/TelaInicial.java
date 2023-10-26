@@ -12,16 +12,15 @@ public class TelaInicial extends javax.swing.JPanel {
     public TelaInicial() {
         
         initComponents();
-
+        Icon carro = new ImageIcon("src\\main\\java\\Imagens\\VW_Voyage_GL.png");
+        voyageLabel.setIcon(carro);
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel5 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         senhaTxt = new javax.swing.JPasswordField();
@@ -32,8 +31,6 @@ public class TelaInicial extends javax.swing.JPanel {
         emailTxt = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         voyageLabel = new javax.swing.JLabel();
-
-        jLabel5.setText("jLabel5");
 
         setBackground(new java.awt.Color(102, 102, 102));
 
@@ -97,14 +94,14 @@ public class TelaInicial extends javax.swing.JPanel {
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                     .addComponent(emailTxt, javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(senhaTxt, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE))))))
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, 120, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(emailTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -121,17 +118,12 @@ public class TelaInicial extends javax.swing.JPanel {
                 .addGap(143, 143, 143))
         );
 
-        voyageLabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\0068950\\Pictures\\VW_Voyage_GL.png")); // NOI18N
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(552, 552, 552)
-                        .addComponent(jLabel2))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(85, 85, 85)
                         .addComponent(jLabel3))
@@ -152,48 +144,43 @@ public class TelaInicial extends javax.swing.JPanel {
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(voyageLabel)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel2)
-                        .addGap(0, 36, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void redefinirSenhaLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_redefinirSenhaLabelMouseClicked
+    private void cadastrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarBtnActionPerformed
         framePrincipal.trocaPainel("cadastrar", null);
-    }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
+    }//GEN-LAST:event_cadastrarBtnActionPerformed
 
     private void entrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarBtnActionPerformed
         ServicoCliente servico = new ServicoCliente();
         boolean verificacao = servico.verificaLogin(emailTxt.getText(), senhaTxt.getText());
         emailTxt.setText("");
         senhaTxt.setText("");
-        
+
         if(verificacao) {
             TelaAtendimento telaAtendimento = new TelaAtendimento();
             telaAtendimento.setVisible(true);
             JFrame frameParent = (JFrame) SwingUtilities.getWindowAncestor(this);
             frameParent.dispose();
-            
+
         } else {
             JOptionPane.showMessageDialog(this, "Erro no Login");
         }
     }//GEN-LAST:event_entrarBtnActionPerformed
 
-    private void cadastrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarBtnActionPerformed
+    private void redefinirSenhaLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_redefinirSenhaLabelMouseClicked
         framePrincipal.trocaPainel("cadastrar", null);
-
-    }//GEN-LAST:event_cadastrarBtnActionPerformed
+    }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cadastrarBtn;
     private javax.swing.JTextField emailTxt;
     private javax.swing.JButton entrarBtn;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel redefinirSenhaLabel;

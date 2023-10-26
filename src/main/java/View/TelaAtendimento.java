@@ -19,8 +19,6 @@ public class TelaAtendimento extends javax.swing.JFrame {
         initComponents();
         configuraPainel();
         trocaPainel("compra", new Compra());
-        trocaPainel("troca", new Troca());
-        trocaPainel("venda", new Venda());
     }
 
     private void configuraPainel() {
@@ -46,9 +44,12 @@ public class TelaAtendimento extends javax.swing.JFrame {
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
         jMenu3 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
         jMenuItem4 = new javax.swing.JMenuItem();
         jMenuItem5 = new javax.swing.JMenuItem();
+        jMenuItem6 = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
+        jMenuItem7 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -70,33 +71,38 @@ public class TelaAtendimento extends javax.swing.JFrame {
         jMenu1.setText("Ajuda");
         jMenuBar1.add(jMenu1);
 
-        jMenu3.setText("Atendimento");
+        jMenu3.setText("Serviços");
 
-        jMenuItem3.setText("Compra");
+        jMenuItem4.setText("Consórcio");
+        jMenu3.add(jMenuItem4);
+
+        jMenuItem5.setText("Financiamentos");
+        jMenu3.add(jMenuItem5);
+
+        jMenuItem6.setText("Seguros");
+        jMenu3.add(jMenuItem6);
+
+        jMenuBar1.add(jMenu3);
+
+        jMenu4.setText("Compra");
+
+        jMenuItem3.setText("Motocicletas");
         jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItem3ActionPerformed(evt);
             }
         });
-        jMenu3.add(jMenuItem3);
+        jMenu4.add(jMenuItem3);
 
-        jMenuItem4.setText("Venda");
-        jMenuItem4.addActionListener(new java.awt.event.ActionListener() {
+        jMenuItem7.setText("Automóveis");
+        jMenuItem7.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMenuItem4ActionPerformed(evt);
+                jMenuItem7ActionPerformed(evt);
             }
         });
-        jMenu3.add(jMenuItem4);
+        jMenu4.add(jMenuItem7);
 
-        jMenuItem5.setText("Troca");
-        jMenuItem5.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMenuItem5ActionPerformed(evt);
-            }
-        });
-        jMenu3.add(jMenuItem5);
-
-        jMenuBar1.add(jMenu3);
+        jMenuBar1.add(jMenu4);
 
         setJMenuBar(jMenuBar1);
 
@@ -145,17 +151,13 @@ public class TelaAtendimento extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
-    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
-        trocaPainel("troca", null);
-    }//GEN-LAST:event_jMenuItem5ActionPerformed
-
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
         trocaPainel("compra", null);
     }//GEN-LAST:event_jMenuItem3ActionPerformed
 
-    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
-        trocaPainel("venda", null);
-    }//GEN-LAST:event_jMenuItem4ActionPerformed
+    private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
+        trocaPainel("compra", null);
+    }//GEN-LAST:event_jMenuItem7ActionPerformed
 
     public static void trocaPainel(String nome, JPanel novoPainel) {
         if(!historicoPainel.containsKey(nome) && novoPainel != null) {
@@ -176,11 +178,14 @@ public class TelaAtendimento extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem5;
+    private javax.swing.JMenuItem jMenuItem6;
+    private javax.swing.JMenuItem jMenuItem7;
     // End of variables declaration//GEN-END:variables
 }
