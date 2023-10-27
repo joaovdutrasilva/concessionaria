@@ -17,6 +17,7 @@ public class framePrincipal extends javax.swing.JFrame {
         initComponents();
         configuraPainel();
         trocaPainel("cadastrar", new Cadastro());
+        trocaPainel("muda senha", new MudaSenha());
         trocaPainel("tela inicial", new TelaInicial());
     }
 

@@ -36,7 +36,7 @@ public class ServicoCliente {
             PreparedStatement verifica = c.prepareStatement(sql);
 
             ResultSet resultado = verifica.executeQuery();
-            
+
             if (resultado.next()) {
                 return true;
             } else {
@@ -45,6 +45,20 @@ public class ServicoCliente {
         } catch (SQLException ex) {
             System.out.println("erro na verificação: " + ex.getMessage());
             return false;
+        }
+    }
+
+    public void mudaSenha(String email, String senha) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "SELECT * FROM interdisciplinarJBT.cliente WHERE email = '" + email;
+
+            PreparedStatement verifica = c.prepareStatement(sql);
+
+            ResultSet resultado = verifica.executeQuery();
+
+        } catch (SQLException ex) {
+            System.out.println("erro na verificação: " + ex.getMessage());
         }
     }
 }

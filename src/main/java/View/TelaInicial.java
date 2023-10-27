@@ -3,6 +3,7 @@ package View;
 import Servicos.ServicoCliente;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -10,7 +11,7 @@ import javax.swing.SwingUtilities;
 public class TelaInicial extends javax.swing.JPanel {
 
     public TelaInicial() {
-        
+
         initComponents();
         Icon carro = new ImageIcon("src\\main\\java\\Imagens\\VW_Voyage_GL.png");
         voyageLabel.setIcon(carro);
@@ -159,7 +160,7 @@ public class TelaInicial extends javax.swing.JPanel {
         emailTxt.setText("");
         senhaTxt.setText("");
 
-        if(verificacao) {
+        if (verificacao) {
             TelaAtendimento telaAtendimento = new TelaAtendimento();
             telaAtendimento.setVisible(true);
             JFrame frameParent = (JFrame) SwingUtilities.getWindowAncestor(this);
@@ -171,7 +172,7 @@ public class TelaInicial extends javax.swing.JPanel {
     }//GEN-LAST:event_entrarBtnActionPerformed
 
     private void redefinirSenhaLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_redefinirSenhaLabelMouseClicked
-        framePrincipal.trocaPainel("cadastrar", null);
+        framePrincipal.trocaPainel("muda senha", null);
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
