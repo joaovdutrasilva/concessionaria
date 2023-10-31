@@ -51,12 +51,21 @@ public class ServicoCliente {
     public void mudaSenha(String email, String senha) {
         try {
             Connection c = Conexao.obeterConexao();
-            String sql = "SELECT * FROM interdisciplinarJBT.cliente WHERE email = '" + email;
+            String sql = "SELECT * FROM interdisciplinarJBT.cliente WHERE email = '" + email + "'";
 
             PreparedStatement verifica = c.prepareStatement(sql);
 
             ResultSet resultado = verifica.executeQuery();
 
+            if (resultado.next()) {
+                sql = "UPDATE interdisciplinarJBT.cliente SET senha = '" + senha + "' WHERE email = '" + email + "'";
+
+                verifica = c.prepareStatement(sql);
+
+                resultado = verifica.executeQuery();
+            } else {
+
+            }
         } catch (SQLException ex) {
             System.out.println("erro na verificação: " + ex.getMessage());
         }
