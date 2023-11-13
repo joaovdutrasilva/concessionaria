@@ -2,7 +2,12 @@
 package View;
 
 import java.awt.Color;
+import java.awt.Label;
+import java.swing.Label;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 public class Compra extends javax.swing.JPanel {
     
@@ -216,6 +221,15 @@ public class Compra extends javax.swing.JPanel {
         pesquisarTxt.setText("");
     }//GEN-LAST:event_pesquisarTxtActionPerformed
 
+    private void anuciarCarros() {
+        JPanel gol = new JPanel();
+        gol.setSize(50, 50);
+        Icon golImagem = new ImageIcon("src\\main\\java\\Imagens\\golG5.png");
+        Label golLabel = new Label();
+        gol.add(golLabel);
+        golLabel
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBox chevoCheck;
     private javax.swing.JCheckBox fiatCheck;
