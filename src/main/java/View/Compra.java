@@ -3,15 +3,10 @@ package View;
 import Model.Veiculo;
 import Servicos.ServicoVeiculos;
 import java.awt.Color;
-import java.awt.Label;
 import java.util.ArrayList;
+import java.util.Vector;
 import javax.swing.DefaultListModel;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.ListModel;
-import javax.swing.event.ListDataListener;
 
 public class Compra extends javax.swing.JPanel {
 
@@ -21,13 +16,13 @@ public class Compra extends javax.swing.JPanel {
     }
 
     JFrame filtroCompras = new JFrame();
+    Vector<String> filtroCarros = new Vector<>();
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         pesquisarTxt = new javax.swing.JTextField();
-        pesquisarBtn = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jTextField1 = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
@@ -41,7 +36,7 @@ public class Compra extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        procurarBtn = new javax.swing.JButton();
         nissanCheck = new javax.swing.JCheckBox();
         jScrollPane1 = new javax.swing.JScrollPane();
         listaCarros = new javax.swing.JList<>();
@@ -62,14 +57,9 @@ public class Compra extends javax.swing.JPanel {
                 pesquisarTxtActionPerformed(evt);
             }
         });
-
-        pesquisarBtn.setBackground(new java.awt.Color(204, 204, 204));
-        pesquisarBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        pesquisarBtn.setForeground(new java.awt.Color(0, 0, 0));
-        pesquisarBtn.setText("Pesquisar");
-        pesquisarBtn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                pesquisarBtnActionPerformed(evt);
+        pesquisarTxt.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                pesquisarTxtKeyReleased(evt);
             }
         });
 
@@ -86,10 +76,20 @@ public class Compra extends javax.swing.JPanel {
         volksCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         volksCheck.setForeground(new java.awt.Color(255, 255, 255));
         volksCheck.setText("Volkswgem");
+        volksCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                volksCheckActionPerformed(evt);
+            }
+        });
 
         bmwCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         bmwCheck.setForeground(new java.awt.Color(255, 255, 255));
         bmwCheck.setText("BMW");
+        bmwCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bmwCheckActionPerformed(evt);
+            }
+        });
 
         AudiCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         AudiCheck.setForeground(new java.awt.Color(255, 255, 255));
@@ -103,14 +103,29 @@ public class Compra extends javax.swing.JPanel {
         mitsubishiCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         mitsubishiCheck.setForeground(new java.awt.Color(255, 255, 255));
         mitsubishiCheck.setText("Mitsubishi");
+        mitsubishiCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mitsubishiCheckActionPerformed(evt);
+            }
+        });
 
         hondaCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         hondaCheck.setForeground(new java.awt.Color(255, 255, 255));
         hondaCheck.setText("Honda");
+        hondaCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                hondaCheckActionPerformed(evt);
+            }
+        });
 
         toyotaCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         toyotaCheck.setForeground(new java.awt.Color(255, 255, 255));
         toyotaCheck.setText("Toyota");
+        toyotaCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                toyotaCheckActionPerformed(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
@@ -124,19 +139,24 @@ public class Compra extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("De:");
 
-        jButton1.setBackground(new java.awt.Color(204, 204, 204));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
-        jButton1.setText("Procurar");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        procurarBtn.setBackground(new java.awt.Color(204, 204, 204));
+        procurarBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        procurarBtn.setForeground(new java.awt.Color(0, 0, 0));
+        procurarBtn.setText("Procurar");
+        procurarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                procurarBtnActionPerformed(evt);
             }
         });
 
         nissanCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         nissanCheck.setForeground(new java.awt.Color(255, 255, 255));
         nissanCheck.setText("Nissan");
+        nissanCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                nissanCheckActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -172,7 +192,7 @@ public class Compra extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(nissanCheck)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(procurarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap())))
         );
         jPanel1Layout.setVerticalGroup(
@@ -207,7 +227,7 @@ public class Compra extends javax.swing.JPanel {
                 .addGap(17, 17, 17)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(nissanCheck)
-                    .addComponent(jButton1))
+                    .addComponent(procurarBtn))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -222,26 +242,19 @@ public class Compra extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pesquisarTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 497, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pesquisarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 669, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                .addGap(24, 24, 24)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 669, Short.MAX_VALUE)
+                    .addComponent(pesquisarTxt))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(pesquisarTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pesquisarBtn))
-                .addGap(44, 44, 44)
+                .addComponent(pesquisarTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 432, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(35, Short.MAX_VALUE))
         );
@@ -252,28 +265,92 @@ public class Compra extends javax.swing.JPanel {
         pesquisarTxt.setForeground(Color.BLACK);
     }//GEN-LAST:event_pesquisarTxtMouseClicked
 
-    private void pesquisarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarBtnActionPerformed
-        ServicoVeiculos servico = new ServicoVeiculos();
-        ArrayList<Veiculo> veiculos = servico.pesquisaVeiculo(pesquisarTxt.getText());
-        DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
-        listaCarros.setModel(listaVeiculos);
-        for (int i = 0; i < veiculos.size(); i++) {
-            listaVeiculos.addElement(veiculos.get(i));
-        }
-
-    }//GEN-LAST:event_pesquisarBtnActionPerformed
-
     private void pesquisarTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarTxtActionPerformed
         pesquisarTxt.setText("");
     }//GEN-LAST:event_pesquisarTxtActionPerformed
 
     private void AudiCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AudiCheckActionPerformed
-        // TODO add your handling code here:
+        if (AudiCheck.isSelected()) {
+            filtroCarros.add("Audi");
+        } else {
+            filtroCarros.remove("Audi");
+        }
     }//GEN-LAST:event_AudiCheckActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void procurarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_procurarBtnActionPerformed
+        ServicoVeiculos servico = new ServicoVeiculos();
+        if (!filtroCarros.isEmpty()) {
+            ArrayList<Veiculo> veiculos = servico.filtraVeiculo(filtroCarros);
+            DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
+            listaCarros.setModel(listaVeiculos);
+            for (int i = 0; i < veiculos.size(); i++) {
+                listaVeiculos.addElement(veiculos.get(i));
+            }
+        } else {
+            anuciarCarros();
+        }
+    }//GEN-LAST:event_procurarBtnActionPerformed
+
+    private void volksCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_volksCheckActionPerformed
+        if (volksCheck.isSelected()) {
+            filtroCarros.add("Volkswagem");
+        } else {
+            filtroCarros.remove("Volkswagem");
+        }
+    }//GEN-LAST:event_volksCheckActionPerformed
+
+    private void bmwCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bmwCheckActionPerformed
+        if (AudiCheck.isSelected()) {
+            filtroCarros.add("BMW");
+        } else {
+            filtroCarros.remove("BMW");
+        }
+    }//GEN-LAST:event_bmwCheckActionPerformed
+
+    private void mitsubishiCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mitsubishiCheckActionPerformed
+        if (mitsubishiCheck.isSelected()) {
+            filtroCarros.add("Mitsubishi");
+        } else {
+            filtroCarros.remove("Mitsubishi");
+        }
+    }//GEN-LAST:event_mitsubishiCheckActionPerformed
+
+    private void hondaCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hondaCheckActionPerformed
+        if (hondaCheck.isSelected()) {
+            filtroCarros.add("Honda");
+        } else {
+            filtroCarros.remove("Honda");
+        }
+    }//GEN-LAST:event_hondaCheckActionPerformed
+
+    private void toyotaCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_toyotaCheckActionPerformed
+        if (toyotaCheck.isSelected()) {
+            filtroCarros.add("Toyota");
+        } else {
+            filtroCarros.remove("Toyota");
+        }
+    }//GEN-LAST:event_toyotaCheckActionPerformed
+
+    private void pesquisarTxtKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_pesquisarTxtKeyReleased
+        ServicoVeiculos servico = new ServicoVeiculos();
         
-    }//GEN-LAST:event_jButton1ActionPerformed
+        //String nomeCarro = pesquisarTxt.getText().toUpperCase().substring(0,2) + pesquisarTxt.getText().substring(1);
+        
+        ArrayList<Veiculo> veiculos = servico.buscaVeiculo(pesquisarTxt.getText());
+        DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
+        listaCarros.setModel(listaVeiculos);
+        for (int i = 0; i < veiculos.size(); i++) {
+            listaVeiculos.addElement(veiculos.get(i));
+        }
+    }//GEN-LAST:event_pesquisarTxtKeyReleased
+
+    private void nissanCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nissanCheckActionPerformed
+        if (nissanCheck.isSelected()) {
+            filtroCarros.add("Nissan");
+        } else {
+            filtroCarros.remove("Nissan");
+        }
+    }//GEN-LAST:event_nissanCheckActionPerformed
 
     private void anuciarCarros() {
         ServicoVeiculos servico = new ServicoVeiculos();
@@ -289,7 +366,6 @@ public class Compra extends javax.swing.JPanel {
     private javax.swing.JCheckBox AudiCheck;
     private javax.swing.JCheckBox bmwCheck;
     private javax.swing.JCheckBox hondaCheck;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -301,8 +377,8 @@ public class Compra extends javax.swing.JPanel {
     private javax.swing.JList<Veiculo> listaCarros;
     private javax.swing.JCheckBox mitsubishiCheck;
     private javax.swing.JCheckBox nissanCheck;
-    private javax.swing.JButton pesquisarBtn;
     private javax.swing.JTextField pesquisarTxt;
+    private javax.swing.JButton procurarBtn;
     private javax.swing.JCheckBox toyotaCheck;
     private javax.swing.JCheckBox volksCheck;
     // End of variables declaration//GEN-END:variables
