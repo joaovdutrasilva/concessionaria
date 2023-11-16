@@ -72,7 +72,7 @@ public class Veiculo {
 
     @Override
     public String toString() {
-        return marca + " " + modelo + " | Ano: " + anoabricacao + " | Cor: " + cor + " | Preco: " + preco + " | Placa: " + placa;
+        return marca + " " + modelo + " | Ano: " + anoabricacao + " | Cor: " + cor;
     }
     
     
