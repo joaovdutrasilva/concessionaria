@@ -12,7 +12,7 @@ public class TelaInicial extends javax.swing.JPanel {
     public TelaInicial() {
 
         initComponents();
-        Icon carro = new ImageIcon("src\\main\\java\\Imagens\\VW_Voyage_GL.png");
+        Icon carro = new ImageIcon("src\\main\\java\\Imagens\\Eclipse.png");
         voyageLabel.setIcon(carro);
     }
 

@@ -99,7 +99,7 @@ public class ServicoVeiculos {
         try {
             ArrayList<Veiculo> retorno = new ArrayList<>();
             Connection c = Conexao.obeterConexao();
-            String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE modelo LIKE '" + pesquisa + "%' OR marca LIKE '" + pesquisa + "%'";
+            String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE modelo COLLATE '" + pesquisa + "%' OR marca COLLATE '" + pesquisa + "%'";
             PreparedStatement pesquisar = c.prepareStatement(sql);
             ResultSet resultado = pesquisar.executeQuery();
             while (resultado.next()) {
