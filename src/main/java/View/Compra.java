@@ -234,6 +234,11 @@ public class Compra extends javax.swing.JPanel {
         listaCarros.setBackground(new java.awt.Color(51, 51, 51));
         listaCarros.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listaCarros.setForeground(new java.awt.Color(255, 255, 255));
+        listaCarros.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                selecionaVeiculo(evt);
+            }
+        });
         jScrollPane1.setViewportView(listaCarros);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -256,7 +261,7 @@ public class Compra extends javax.swing.JPanel {
                 .addComponent(pesquisarTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(45, 45, 45)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 432, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -352,6 +357,11 @@ public class Compra extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_nissanCheckActionPerformed
 
+    private void selecionaVeiculo(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_selecionaVeiculo
+        
+    }//GEN-LAST:event_selecionaVeiculo
+
+    
     private void anuciarCarros() {
         ServicoVeiculos servico = new ServicoVeiculos();
         ArrayList<Veiculo> veiculos = servico.mostraVeiculos();

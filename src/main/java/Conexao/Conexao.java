@@ -9,7 +9,7 @@ public class Conexao {
 
     public static Connection obeterConexao() {
         try {
-            String url = "jdbc:postgresql://10.90.24.56:5432/aula";
+            String url = "jdbc:postgresql://200.18.128.56:5432/aula";
             String usuario = "aula";
             String senha = "aula";
 
