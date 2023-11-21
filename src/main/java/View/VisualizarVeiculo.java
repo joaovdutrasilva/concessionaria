@@ -11,13 +11,12 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         initComponents();
     }
 
-    private void mostraVeiculo(Veiculo veiculoAtual) {
+    public void mostraVeiculo(Veiculo veiculoAtual) {
         Icon veiculo = new ImageIcon("src\\main\\resources\\" + veiculoAtual.getModelo() + ".png");
         veiculoLabel.setIcon(veiculo);
         marcaLabel.setText(veiculoAtual.getMarca());
     }
     
-
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

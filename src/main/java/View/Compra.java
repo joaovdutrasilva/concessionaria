@@ -6,7 +6,6 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Vector;
 import javax.swing.DefaultListModel;
-import javax.swing.JFrame;
 
 public class Compra extends javax.swing.JPanel {
 
@@ -15,7 +14,6 @@ public class Compra extends javax.swing.JPanel {
         anuciarCarros();
     }
 
-    JFrame filtroCompras = new JFrame();
     Vector<String> filtroCarros = new Vector<>();
 
     @SuppressWarnings("unchecked")
@@ -358,7 +356,10 @@ public class Compra extends javax.swing.JPanel {
     }//GEN-LAST:event_nissanCheckActionPerformed
 
     private void selecionaVeiculo(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_selecionaVeiculo
-        
+        VisualizarVeiculo telaVeiculo = new VisualizarVeiculo();
+        telaVeiculo.mostraVeiculo(listaCarros.getSelectedValue());
+        TelaAtendimento.removePainel("visualizar");
+        TelaAtendimento.trocaPainel("visualizar", telaVeiculo);
     }//GEN-LAST:event_selecionaVeiculo
 
     

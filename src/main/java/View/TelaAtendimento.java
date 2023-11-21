@@ -16,6 +16,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
     public TelaAtendimento() {
         initComponents();
         configuraPainel();
+        trocaPainel("visualizar", new VisualizarVeiculo());
         trocaPainel("compra", new Compra());
     }
 
@@ -157,6 +158,12 @@ public class TelaAtendimento extends javax.swing.JFrame {
         trocaPainel("compra", null);
     }//GEN-LAST:event_jMenuItem7ActionPerformed
 
+    public static void removePainel(String nome){
+        if(historicoPainel.containsKey(nome)){
+            historicoPainel.remove(nome);
+        }
+    }
+    
     public static void trocaPainel(String nome, JPanel novoPainel) {
         if(!historicoPainel.containsKey(nome) && novoPainel != null) {
             
@@ -164,7 +171,6 @@ public class TelaAtendimento extends javax.swing.JFrame {
             guardaPaineis.show(painelTroca, nome);
             painelTroca.setPreferredSize(novoPainel.getPreferredSize());
             historicoPainel.put(nome, novoPainel);
-            
         } else {
             guardaPaineis.show(painelTroca, nome);
             painelTroca.setPreferredSize(historicoPainel.get(nome).getPreferredSize());

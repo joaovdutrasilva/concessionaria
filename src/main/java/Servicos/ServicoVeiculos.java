@@ -11,32 +11,6 @@ import java.util.Vector;
 
 public class ServicoVeiculos {
 
-    public ArrayList<Veiculo> pesquisaVeiculo(String pesquisa) {
-
-        try {
-            ArrayList<Veiculo> retorno = new ArrayList<>();
-            Connection c = Conexao.obeterConexao();
-            String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE modelo LIKE '" + pesquisa + "'";
-            PreparedStatement pesquisar = c.prepareStatement(sql);
-            ResultSet resultado = pesquisar.executeQuery();
-            while (resultado.next()) {
-                Veiculo veiculo = new Veiculo();
-                veiculo.setMarca(resultado.getString("marca"));
-                veiculo.setModelo(resultado.getString("modelo"));
-                veiculo.setAnoabricacao(resultado.getInt("anofabricacao"));
-                veiculo.setCor(resultado.getString("cor"));
-                veiculo.setPlaca(resultado.getString("placa"));
-                veiculo.setPreco(resultado.getDouble("preco"));
-                retorno.add(veiculo);
-            }
-            c.close();
-            return retorno;
-        } catch (SQLException ex) {
-            System.err.println("Erro ao pesquisar veiculo");
-            return null;
-        }
-    }
-
     public ArrayList<Veiculo> filtraVeiculo(Vector<String> filtro) {
         try {
             ArrayList<Veiculo> retorno = new ArrayList<>();
