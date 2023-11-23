@@ -18,6 +18,10 @@ public class Cliente {
         this.senha = senha;
     }
 
+    public Cliente() {
+        
+    }
+
     public String getNome() {
         return nome;
     }

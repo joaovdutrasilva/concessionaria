@@ -1,5 +1,6 @@
 package View;
 
+import Model.Cliente;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.util.Hashtable;
@@ -12,12 +13,18 @@ public class TelaAtendimento extends javax.swing.JFrame {
     private static JPanel painelTroca;
     private static CardLayout guardaPaineis;
     private static Hashtable<String, JPanel> historicoPainel;
+    private static Cliente cliente;
 
     public TelaAtendimento() {
         initComponents();
         configuraPainel();
+        trocaPainel("perfil", new Perfil());
         trocaPainel("visualizar", new VisualizarVeiculo());
         trocaPainel("compra", new Compra());
+    }
+    
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 
     private void configuraPainel() {
@@ -54,7 +61,12 @@ public class TelaAtendimento extends javax.swing.JFrame {
 
         jMenu2.setText("Conta");
 
-        jMenuItem2.setText("Configurações");
+        jMenuItem2.setText("Perfil");
+        jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem2ActionPerformed(evt);
+            }
+        });
         jMenu2.add(jMenuItem2);
 
         jMenuItem1.setText("Sair");
@@ -157,6 +169,10 @@ public class TelaAtendimento extends javax.swing.JFrame {
     private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
         trocaPainel("compra", null);
     }//GEN-LAST:event_jMenuItem7ActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        trocaPainel("perfil", null);
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
 
     public static void removePainel(String nome){
         if(historicoPainel.containsKey(nome)){

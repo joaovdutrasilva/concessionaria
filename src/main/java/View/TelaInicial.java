@@ -1,5 +1,6 @@
 package View;
 
+import Model.Cliente;
 import Servicos.ServicoCliente;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -156,20 +157,23 @@ public class TelaInicial extends javax.swing.JPanel {
     private void entrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarBtnActionPerformed
         ServicoCliente servico = new ServicoCliente();
         boolean verificacao = servico.verificaLogin(emailTxt.getText(), senhaTxt.getText());
-        emailTxt.setText("");
-        senhaTxt.setText("");
-
+        
         if (verificacao) {
+            Cliente cliente = servico.buscaCliente(emailTxt.getText(), senhaTxt.getText());
             TelaAtendimento telaAtendimento = new TelaAtendimento();
+            telaAtendimento.setCliente(cliente);
             telaAtendimento.setVisible(true);
             JFrame frameParent = (JFrame) SwingUtilities.getWindowAncestor(this);
             frameParent.dispose();
-
         } else {
             JOptionPane.showMessageDialog(this, "Erro no Login");
         }
+        emailTxt.setText("");
+        senhaTxt.setText("");
     }//GEN-LAST:event_entrarBtnActionPerformed
 
+ 
+    
     private void redefinirSenhaLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_redefinirSenhaLabelMouseClicked
         framePrincipal.trocaPainel("muda senha", null);
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked

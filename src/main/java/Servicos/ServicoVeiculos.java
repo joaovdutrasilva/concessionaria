@@ -23,7 +23,6 @@ public class ServicoVeiculos {
                     sql += filtro.get(i) + "';";
                 }
             }
-            System.out.println(sql);
             PreparedStatement pesquisar = c.prepareStatement(sql);
             ResultSet resultado = pesquisar.executeQuery();
             while (resultado.next()) {

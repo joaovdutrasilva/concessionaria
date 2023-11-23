@@ -64,6 +64,11 @@ public class Compra extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
 
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
@@ -303,7 +308,7 @@ public class Compra extends javax.swing.JPanel {
     }//GEN-LAST:event_volksCheckActionPerformed
 
     private void bmwCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bmwCheckActionPerformed
-        if (AudiCheck.isSelected()) {
+        if (bmwCheck.isSelected()) {
             filtroCarros.add("BMW");
         } else {
             filtroCarros.remove("BMW");
@@ -361,6 +366,10 @@ public class Compra extends javax.swing.JPanel {
         TelaAtendimento.removePainel("visualizar");
         TelaAtendimento.trocaPainel("visualizar", telaVeiculo);
     }//GEN-LAST:event_selecionaVeiculo
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
 
     
     private void anuciarCarros() {

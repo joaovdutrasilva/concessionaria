@@ -48,6 +48,24 @@ public class ServicoCliente {
         }
     }
 
+    public Cliente buscaCliente(String email, String senha) {
+
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "SELECT * FROM interdisciplinarJBT.cliente WHERE email = '" + email;
+            PreparedStatement verifica = c.prepareStatement(sql);
+            ResultSet resultado = verifica.executeQuery();
+
+            Cliente cliente = new Cliente(resultado.getString("nome"), resultado.getString("cpf"), resultado.getString("enderco"),
+                    resultado.getString("email"), resultado.getString("telefone"), resultado.getString("senha"));
+
+            return cliente;
+        } catch (SQLException ex) {
+            System.err.println("Erro ao buscar Cliente");
+            return null;
+        }
+    }
+
     public void mudaSenha(String email, String senha) {
         try {
             Connection c = Conexao.obeterConexao();
