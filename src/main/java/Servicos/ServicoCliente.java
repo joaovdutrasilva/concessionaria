@@ -28,6 +28,23 @@ public class ServicoCliente {
         }
     }
 
+    public void atualizaCliente(Cliente dados) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "UPDATE interdisciplinarJBT.cliente SET nome = '" + dados.getNome() + "',"
+                    + "endereco = '" + dados.getEndereco() + "',"
+                    + "email = '" + dados.getEmail() + "',"
+                    + "telefone = '" + dados.getTelefone() + "' "
+                    + "WHERE cpf = '" + dados.getCpf() + "'";
+
+            PreparedStatement insercao = c.prepareStatement(sql);
+            insercao.executeQuery();
+
+        } catch (SQLException ex) {
+            System.out.println("Erro: " + ex.getMessage());
+        }
+    }
+
     public boolean verificaLogin(String email, String senha) {
 
         try {
@@ -48,22 +65,31 @@ public class ServicoCliente {
         }
     }
 
-    public Cliente buscaCliente(String email, String senha) {
+    public Cliente buscaCliente(String email) {
 
         try {
             Connection c = Conexao.obeterConexao();
-            String sql = "SELECT * FROM interdisciplinarJBT.cliente WHERE email = '" + email;
+            String sql = "SELECT * FROM interdisciplinarJBT.cliente WHERE email = '" + email + "'";
             PreparedStatement verifica = c.prepareStatement(sql);
+
             ResultSet resultado = verifica.executeQuery();
 
-            Cliente cliente = new Cliente(resultado.getString("nome"), resultado.getString("cpf"), resultado.getString("enderco"),
-                    resultado.getString("email"), resultado.getString("telefone"), resultado.getString("senha"));
-
+            resultado.next();
+            Cliente cliente = new Cliente(
+                    resultado.getString("nome"),
+                    resultado.getString("cpf"),
+                    resultado.getString("endereco"),
+                    resultado.getString("email"),
+                    resultado.getString("telefone"),
+                    resultado.getString("senha"));
             return cliente;
+
         } catch (SQLException ex) {
-            System.err.println("Erro ao buscar Cliente");
+            System.out.println("erro ao buscar cliente");
+            ex.printStackTrace();
             return null;
         }
+
     }
 
     public void mudaSenha(String email, String senha) {

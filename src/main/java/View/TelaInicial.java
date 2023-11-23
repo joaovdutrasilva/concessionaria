@@ -159,7 +159,7 @@ public class TelaInicial extends javax.swing.JPanel {
         boolean verificacao = servico.verificaLogin(emailTxt.getText(), senhaTxt.getText());
         
         if (verificacao) {
-            Cliente cliente = servico.buscaCliente(emailTxt.getText(), senhaTxt.getText());
+            Cliente cliente = servico.buscaCliente(emailTxt.getText());
             TelaAtendimento telaAtendimento = new TelaAtendimento();
             telaAtendimento.setCliente(cliente);
             telaAtendimento.setVisible(true);

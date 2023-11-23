@@ -1,20 +1,22 @@
-
 package View;
 
 import Model.Cliente;
-
+import Servicos.ServicoCliente;
 
 public class Perfil extends javax.swing.JPanel {
-
 
     public Perfil() {
         initComponents();
     }
-    
-    public void preencheDados(Cliente cliente) {
-        nomeClienteLabel.setText(cliente.getNome());
-    }
 
+    public void preencheDados(Cliente cliente) {
+
+        nomeClienteLabel.setText(cliente.getNome());
+        cpfClienteLabel.setText(cliente.getCpf());
+        enderecoClienteLabel.setText(cliente.getEndereco());
+        emailClienteLabel.setText(cliente.getEmail());
+        telefoneClienteLabel.setText(cliente.getTelefone());
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -40,7 +42,7 @@ public class Perfil extends javax.swing.JPanel {
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        atualizarBtn = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(102, 102, 102));
@@ -166,9 +168,19 @@ public class Perfil extends javax.swing.JPanel {
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
         jLabel9.setText("E-mail:");
 
-        jButton2.setText("ATUALIZAR");
+        atualizarBtn.setText("ATUALIZAR");
+        atualizarBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                atualizarBtnActionPerformed(evt);
+            }
+        });
 
         jButton1.setText("SAIR");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -196,7 +208,7 @@ public class Perfil extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(atualizarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(44, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -221,21 +233,57 @@ public class Perfil extends javax.swing.JPanel {
                     .addComponent(telefonetxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
+                    .addComponent(atualizarBtn)
                     .addComponent(jButton1))
                 .addGap(178, 178, 178))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void atualizarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_atualizarBtnActionPerformed
+        if(nometxt.getText().isEmpty()) {
+            nometxt.setText(nomeClienteLabel.getText());
+        }
+        
+        if(enderecotxt.getText().isEmpty()) {
+            enderecotxt.setText(enderecoClienteLabel.getText());
+        }
+        
+        if(emailtxt.getText().isEmpty()) {
+            emailtxt.setText(emailClienteLabel.getText());
+        }
+        
+        if(telefonetxt.getText().isEmpty()) {
+            telefonetxt.setText(telefoneClienteLabel.getText());
+        }
+        
+        Cliente cliente = new Cliente(nometxt.getText(),
+                cpfClienteLabel.getText(), enderecotxt.getText(),
+                emailtxt.getText(), telefonetxt.getText(),
+                null);
+        
+        ServicoCliente servico = new ServicoCliente();
+        servico.atualizaCliente(cliente);
+        preencheDados(cliente);
+        
+        nometxt.setText("");
+        enderecotxt.setText("");
+        emailtxt.setText("");
+        telefonetxt.setText("");
+    }//GEN-LAST:event_atualizarBtnActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        TelaAtendimento.trocaPainel("compra", null);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton atualizarBtn;
     private javax.swing.JLabel cpfClienteLabel;
     private javax.swing.JLabel emailClienteLabel;
     private javax.swing.JTextField emailtxt;
     private javax.swing.JLabel enderecoClienteLabel;
     private javax.swing.JTextField enderecotxt;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
