@@ -38,6 +38,7 @@ public class Compra extends javax.swing.JPanel {
         nissanCheck = new javax.swing.JCheckBox();
         mercedesCheck = new javax.swing.JCheckBox();
         fordCheck = new javax.swing.JCheckBox();
+        chevroletCheck = new javax.swing.JCheckBox();
         jScrollPane1 = new javax.swing.JScrollPane();
         listaCarros = new javax.swing.JList<>();
 
@@ -176,6 +177,15 @@ public class Compra extends javax.swing.JPanel {
             }
         });
 
+        chevroletCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        chevroletCheck.setForeground(new java.awt.Color(255, 255, 255));
+        chevroletCheck.setText("Chevrolet");
+        chevroletCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chevroletCheckActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -194,8 +204,12 @@ public class Compra extends javax.swing.JPanel {
                             .addComponent(hondaCheck)
                             .addComponent(volksCheck)
                             .addComponent(AudiCheck)
-                            .addComponent(mitsubishiCheck))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                            .addComponent(mitsubishiCheck)
+                            .addComponent(toyotaCheck)
+                            .addComponent(mercedesCheck)
+                            .addComponent(fordCheck)
+                            .addComponent(nissanCheck))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jLabel3)
@@ -206,11 +220,7 @@ public class Compra extends javax.swing.JPanel {
                             .addComponent(procurarBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(toyotaCheck)
-                            .addComponent(nissanCheck)
-                            .addComponent(mercedesCheck)
-                            .addComponent(fordCheck))
+                        .addComponent(chevroletCheck)
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -224,33 +234,34 @@ public class Compra extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(volksCheck)
                     .addComponent(jLabel3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(anoMinimoTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(AudiCheck))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
+                        .addComponent(anoMinimoTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel4)
                         .addGap(18, 18, 18)
                         .addComponent(anoMaximoTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(7, 7, 7)
                         .addComponent(procurarBtn))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(10, 10, 10)
+                        .addComponent(AudiCheck)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(bmwCheck)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(mitsubishiCheck)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(hondaCheck)))
-                .addGap(0, 0, 0)
-                .addComponent(toyotaCheck)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(nissanCheck)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(mercedesCheck)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(fordCheck)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(hondaCheck)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(toyotaCheck)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(nissanCheck)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(mercedesCheck)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(fordCheck)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chevroletCheck)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -408,6 +419,14 @@ public class Compra extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_fordCheckActionPerformed
 
+    private void chevroletCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chevroletCheckActionPerformed
+        if (chevroletCheck.isSelected()) {
+            filtroCarros.add("Chevrolet");
+        } else {
+            filtroCarros.remove("Chevrolet");
+        }
+    }//GEN-LAST:event_chevroletCheckActionPerformed
+
     private void anuciarCarros() {
         ServicoVeiculos servico = new ServicoVeiculos();
         ArrayList<Veiculo> veiculos = servico.mostraVeiculos();
@@ -423,6 +442,7 @@ public class Compra extends javax.swing.JPanel {
     private javax.swing.JTextField anoMaximoTxt;
     private javax.swing.JTextField anoMinimoTxt;
     private javax.swing.JCheckBox bmwCheck;
+    private javax.swing.JCheckBox chevroletCheck;
     private javax.swing.JCheckBox fordCheck;
     private javax.swing.JCheckBox hondaCheck;
     private javax.swing.JLabel jLabel1;
