@@ -324,15 +324,15 @@ public class Compra extends javax.swing.JPanel {
         if (anoMinimoTxt.getText().isEmpty()) {
             anoMinimoTxt.setText("0");
         }
-        if (!filtroCarros.isEmpty()) {
+        if (filtroCarros.isEmpty() && anoMinimoTxt.getText().isEmpty() && anoMaximoTxt.getText().isEmpty()) {
+            anuciarCarros();
+        } else {
             ArrayList<Veiculo> veiculos = servico.filtraVeiculo(filtroCarros, anoMinimoTxt.getText(), anoMaximoTxt.getText());
             DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
             listaCarros.setModel(listaVeiculos);
             for (int i = 0; i < veiculos.size(); i++) {
                 listaVeiculos.addElement(veiculos.get(i));
             }
-        } else {
-            anuciarCarros();
         }
     }//GEN-LAST:event_procurarBtnActionPerformed
 
