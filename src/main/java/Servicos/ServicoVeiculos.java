@@ -11,16 +11,20 @@ import java.util.Vector;
 
 public class ServicoVeiculos {
 
-    public ArrayList<Veiculo> filtraVeiculo(Vector<String> filtro) {
+    public ArrayList<Veiculo> filtraVeiculo(Vector<String> filtro, String anoMin, String anoMax) {
         try {
             ArrayList<Veiculo> retorno = new ArrayList<>();
             Connection c = Conexao.obeterConexao();
-            String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE marca = '";
-            for (int i = 0; i < filtro.size(); i++) {
-                if (filtro.size() - 1 != i) {
-                    sql += filtro.get(i) + "' OR marca = '";
-                } else {
-                    sql += filtro.get(i) + "';";
+            String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE "
+                    + "anofabricacao >= " + anoMin + " AND anofabricacao <= " + anoMax;
+            if (!filtro.isEmpty()) {
+                sql+=" AND (marca ='";
+                for (int i = 0; i < filtro.size(); i++) {
+                    if (filtro.size() - 1 != i) {
+                        sql += filtro.get(i) + "' OR marca='";
+                    } else {
+                        sql += filtro.get(i) + "')";
+                    }
                 }
             }
             PreparedStatement pesquisar = c.prepareStatement(sql);
@@ -39,6 +43,7 @@ public class ServicoVeiculos {
             return retorno;
         } catch (SQLException ex) {
             System.err.println("Erro ao pesquisar veiculo filtro");
+            ex.printStackTrace();
             return null;
         }
     }
@@ -67,7 +72,7 @@ public class ServicoVeiculos {
             return null;
         }
     }
-    
+
     public ArrayList<Veiculo> buscaVeiculo(String pesquisa) {
         try {
             ArrayList<Veiculo> retorno = new ArrayList<>();

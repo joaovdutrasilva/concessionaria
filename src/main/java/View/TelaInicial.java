@@ -11,7 +11,6 @@ import javax.swing.SwingUtilities;
 public class TelaInicial extends javax.swing.JPanel {
 
     public TelaInicial() {
-
         initComponents();
         Icon carro = new ImageIcon("src\\main\\resources\\GolfGti.png");
         voyageLabel.setIcon(carro);
@@ -157,7 +156,7 @@ public class TelaInicial extends javax.swing.JPanel {
     private void entrarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarBtnActionPerformed
         ServicoCliente servico = new ServicoCliente();
         boolean verificacao = servico.verificaLogin(emailTxt.getText(), senhaTxt.getText());
-        
+
         if (verificacao) {
             Cliente cliente = servico.buscaCliente(emailTxt.getText());
             TelaAtendimento telaAtendimento = new TelaAtendimento();
@@ -172,10 +171,13 @@ public class TelaInicial extends javax.swing.JPanel {
         senhaTxt.setText("");
     }//GEN-LAST:event_entrarBtnActionPerformed
 
- 
-    
     private void redefinirSenhaLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_redefinirSenhaLabelMouseClicked
-        framePrincipal.trocaPainel("muda senha", null);
+        MudaSenha mudasenha = new MudaSenha();
+        mudasenha.setVisible(true);
+        JFrame novoFrame = new JFrame();
+        novoFrame.setSize(mudasenha.getPreferredSize().width + 15, mudasenha.getPreferredSize().height + 30);
+        novoFrame.add(mudasenha);
+        novoFrame.setVisible(true);
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

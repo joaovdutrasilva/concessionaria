@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
 public class framePrincipal extends javax.swing.JFrame {
-    
+
     private static JScrollPane painelRolagem;
     private static JPanel painelTroca;
     private static CardLayout guardaPaineis;
@@ -43,31 +43,31 @@ public class framePrincipal extends javax.swing.JFrame {
 
     private void configuraPainel() {
         this.setLayout(new BorderLayout());
-        
+
         historicoPainel = new Hashtable<>();
         guardaPaineis = new CardLayout();
         painelRolagem = new JScrollPane();
         painelTroca = new JPanel(guardaPaineis);
-        
+
         this.add(this.painelRolagem);
-        
+
         painelRolagem.setViewportView(this.painelTroca);
     }
-    
+
     public static void trocaPainel(String nome, JPanel novoPainel) {
-        if(!historicoPainel.containsKey(nome) && novoPainel != null) {
-            
+        if (!historicoPainel.containsKey(nome) && novoPainel != null) {
+
             painelTroca.add(novoPainel, nome);
             guardaPaineis.show(painelTroca, nome);
             painelTroca.setPreferredSize(novoPainel.getPreferredSize());
             historicoPainel.put(nome, novoPainel);
-            
+
         } else {
             guardaPaineis.show(painelTroca, nome);
             painelTroca.setPreferredSize(historicoPainel.get(nome).getPreferredSize());
         }
     }
-    
+
     public static void main(String args[]) {
 
         try {

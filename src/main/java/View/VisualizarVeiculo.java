@@ -6,7 +6,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class VisualizarVeiculo extends javax.swing.JPanel {
-    
+
     public VisualizarVeiculo() {
         initComponents();
     }
@@ -21,7 +21,7 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         corLabel.setText(veiculoAtual.getCor());
         placaLabel.setText(veiculoAtual.getPlaca());
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

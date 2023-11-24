@@ -240,31 +240,31 @@ public class Perfil extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void atualizarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_atualizarBtnActionPerformed
-        if(nometxt.getText().isEmpty()) {
+        if (nometxt.getText().isEmpty()) {
             nometxt.setText(nomeClienteLabel.getText());
         }
-        
-        if(enderecotxt.getText().isEmpty()) {
+
+        if (enderecotxt.getText().isEmpty()) {
             enderecotxt.setText(enderecoClienteLabel.getText());
         }
-        
-        if(emailtxt.getText().isEmpty()) {
+
+        if (emailtxt.getText().isEmpty()) {
             emailtxt.setText(emailClienteLabel.getText());
         }
-        
-        if(telefonetxt.getText().isEmpty()) {
+
+        if (telefonetxt.getText().isEmpty()) {
             telefonetxt.setText(telefoneClienteLabel.getText());
         }
-        
+
         Cliente cliente = new Cliente(nometxt.getText(),
                 cpfClienteLabel.getText(), enderecotxt.getText(),
                 emailtxt.getText(), telefonetxt.getText(),
                 null);
-        
+
         ServicoCliente servico = new ServicoCliente();
         servico.atualizaCliente(cliente);
         preencheDados(cliente);
-        
+
         nometxt.setText("");
         enderecotxt.setText("");
         emailtxt.setText("");
