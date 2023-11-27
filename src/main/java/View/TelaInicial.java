@@ -13,14 +13,16 @@ public class TelaInicial extends javax.swing.JPanel {
     public TelaInicial() {
         initComponents();
         Icon carro = new ImageIcon("src\\main\\resources\\GolfGti.png");
-        voyageLabel.setIcon(carro);
+        carroLabel.setIcon(carro);
+        Icon titulo = new ImageIcon("src\\main\\resources\\titulo.png");
+        tituloLabel.setIcon(titulo);
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel3 = new javax.swing.JLabel();
+        tituloLabel = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         senhaTxt = new javax.swing.JPasswordField();
@@ -30,14 +32,13 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         emailTxt = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        voyageLabel = new javax.swing.JLabel();
+        carroLabel = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(102, 102, 102));
 
-        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel3.setFont(new java.awt.Font("Source Serif Pro Light", 1, 36)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("JBT AUTOMÓVEIS");
+        tituloLabel.setBackground(new java.awt.Color(255, 255, 255));
+        tituloLabel.setFont(new java.awt.Font("Source Serif Pro Light", 1, 36)); // NOI18N
+        tituloLabel.setForeground(new java.awt.Color(255, 255, 255));
 
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
 
@@ -101,7 +102,7 @@ public class TelaInicial extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, 120, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, 144, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(emailTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -126,10 +127,10 @@ public class TelaInicial extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(85, 85, 85)
-                        .addComponent(jLabel3))
+                        .addComponent(tituloLabel))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(voyageLabel)))
+                        .addComponent(carroLabel)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -141,9 +142,9 @@ public class TelaInicial extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel3)
+                        .addComponent(tituloLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(voyageLabel)
+                        .addComponent(carroLabel)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -182,15 +183,15 @@ public class TelaInicial extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cadastrarBtn;
+    private javax.swing.JLabel carroLabel;
     private javax.swing.JTextField emailTxt;
     private javax.swing.JButton entrarBtn;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel redefinirSenhaLabel;
     private javax.swing.JPasswordField senhaTxt;
-    private javax.swing.JLabel voyageLabel;
+    private javax.swing.JLabel tituloLabel;
     // End of variables declaration//GEN-END:variables
 }

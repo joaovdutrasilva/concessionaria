@@ -2,20 +2,24 @@ package View;
 
 import Model.Cliente;
 import Servicos.ServicoCliente;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 
 public class Perfil extends javax.swing.JPanel {
 
     public Perfil() {
         initComponents();
+        Icon perfil = new ImageIcon("src\\main\\resources\\perfil.png");
+        perfilLabel.setIcon(perfil);
     }
 
     public void preencheDados(Cliente cliente) {
 
-        nomeClienteLabel.setText(cliente.getNome());
-        cpfClienteLabel.setText(cliente.getCpf());
-        enderecoClienteLabel.setText(cliente.getEndereco());
-        emailClienteLabel.setText(cliente.getEmail());
-        telefoneClienteLabel.setText(cliente.getTelefone());
+        nomeClienteTxt.setText(cliente.getNome());
+        cpfClienteTxt.setText(cliente.getCpf());
+        endereecoClienteTxt.setText(cliente.getEndereco());
+        emailClienteTxt.setText(cliente.getEmail());
+        telefoneClienteTxt.setText(cliente.getTelefone());
     }
 
     @SuppressWarnings("unchecked")
@@ -23,17 +27,17 @@ public class Perfil extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        perfilLabel = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        nomeClienteLabel = new javax.swing.JLabel();
-        cpfClienteLabel = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
-        enderecoClienteLabel = new javax.swing.JLabel();
-        emailClienteLabel = new javax.swing.JLabel();
-        telefoneClienteLabel = new javax.swing.JLabel();
+        nomeClienteTxt = new javax.swing.JTextField();
+        cpfClienteTxt = new javax.swing.JTextField();
+        endereecoClienteTxt = new javax.swing.JTextField();
+        emailClienteTxt = new javax.swing.JTextField();
+        telefoneClienteTxt = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         nometxt = new javax.swing.JTextField();
         enderecotxt = new javax.swing.JTextField();
@@ -45,110 +49,114 @@ public class Perfil extends javax.swing.JPanel {
         atualizarBtn = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
 
-        setBackground(new java.awt.Color(102, 102, 102));
+        setBackground(new java.awt.Color(51, 51, 51));
 
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setForeground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Cliente");
+        perfilLabel.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        perfilLabel.setForeground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Nome:");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("CPF:");
 
-        nomeClienteLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        nomeClienteLabel.setForeground(new java.awt.Color(255, 255, 255));
-        nomeClienteLabel.setText("nomeCliente");
-
-        cpfClienteLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cpfClienteLabel.setForeground(new java.awt.Color(255, 255, 255));
-        cpfClienteLabel.setText("cpfCliente");
-
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
         jLabel10.setText("Endereço:");
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("E-mail:");
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("Telefone:");
 
-        enderecoClienteLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        enderecoClienteLabel.setForeground(new java.awt.Color(255, 255, 255));
-        enderecoClienteLabel.setText("enderecoCliente");
+        nomeClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
+        nomeClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        nomeClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
+        nomeClienteTxt.setEnabled(false);
 
-        emailClienteLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        emailClienteLabel.setForeground(new java.awt.Color(255, 255, 255));
-        emailClienteLabel.setText("emailCliente");
+        cpfClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
+        cpfClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cpfClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
+        cpfClienteTxt.setEnabled(false);
 
-        telefoneClienteLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        telefoneClienteLabel.setForeground(new java.awt.Color(255, 255, 255));
-        telefoneClienteLabel.setText("telefoneCliente");
+        endereecoClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
+        endereecoClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        endereecoClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
+        endereecoClienteTxt.setEnabled(false);
+
+        emailClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
+        emailClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        emailClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
+        emailClienteTxt.setEnabled(false);
+
+        telefoneClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
+        telefoneClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        telefoneClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
+        telefoneClienteTxt.setEnabled(false);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
+                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel10)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(enderecoClienteLabel))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel11)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(emailClienteLabel))
-                    .addComponent(jLabel1)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cpfClienteLabel))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(nomeClienteLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(perfilLabel)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel10)
+                                    .addComponent(jLabel3)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel11))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(emailClienteTxt)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(cpfClienteTxt)
+                                        .addComponent(endereecoClienteTxt)
+                                        .addComponent(nomeClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addContainerGap(33, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel12)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(telefoneClienteLabel)))
-                .addContainerGap(238, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(telefoneClienteTxt)
+                        .addGap(32, 32, 32))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(82, 82, 82)
-                .addComponent(jLabel1)
+                .addContainerGap()
+                .addComponent(perfilLabel)
                 .addGap(39, 39, 39)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(nomeClienteLabel))
+                    .addComponent(nomeClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(cpfClienteLabel))
+                    .addComponent(cpfClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel10)
-                    .addComponent(enderecoClienteLabel))
+                    .addComponent(endereecoClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11)
-                    .addComponent(emailClienteLabel))
+                    .addComponent(emailClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
-                    .addComponent(telefoneClienteLabel))
+                    .addComponent(telefoneClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -188,34 +196,33 @@ public class Perfil extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel7)
-                                .addComponent(jLabel9)
-                                .addComponent(jLabel6))
-                            .addGap(18, 18, 18)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(enderecotxt)
-                                .addComponent(emailtxt)
-                                .addComponent(telefonetxt, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addComponent(jLabel5)
-                            .addGap(34, 34, 34)
-                            .addComponent(nometxt, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addGap(34, 34, 34)
+                        .addComponent(nometxt, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(atualizarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(44, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel9)
+                            .addComponent(jLabel6))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(atualizarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(enderecotxt)
+                            .addComponent(emailtxt)
+                            .addComponent(telefonetxt, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(57, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(31, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(nometxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -235,29 +242,29 @@ public class Perfil extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(atualizarBtn)
                     .addComponent(jButton1))
-                .addGap(178, 178, 178))
+                .addContainerGap(180, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void atualizarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_atualizarBtnActionPerformed
         if (nometxt.getText().isEmpty()) {
-            nometxt.setText(nomeClienteLabel.getText());
+            nometxt.setText(nomeClienteTxt.getText());
         }
 
         if (enderecotxt.getText().isEmpty()) {
-            enderecotxt.setText(enderecoClienteLabel.getText());
+            enderecotxt.setText(endereecoClienteTxt.getText());
         }
 
         if (emailtxt.getText().isEmpty()) {
-            emailtxt.setText(emailClienteLabel.getText());
+            emailtxt.setText(emailClienteTxt.getText());
         }
 
         if (telefonetxt.getText().isEmpty()) {
-            telefonetxt.setText(telefoneClienteLabel.getText());
+            telefonetxt.setText(telefoneClienteTxt.getText());
         }
 
         Cliente cliente = new Cliente(nometxt.getText(),
-                cpfClienteLabel.getText(), enderecotxt.getText(),
+                cpfClienteTxt.getText(), enderecotxt.getText(),
                 emailtxt.getText(), telefonetxt.getText(),
                 null);
 
@@ -278,13 +285,12 @@ public class Perfil extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton atualizarBtn;
-    private javax.swing.JLabel cpfClienteLabel;
-    private javax.swing.JLabel emailClienteLabel;
+    private javax.swing.JTextField cpfClienteTxt;
+    private javax.swing.JTextField emailClienteTxt;
     private javax.swing.JTextField emailtxt;
-    private javax.swing.JLabel enderecoClienteLabel;
     private javax.swing.JTextField enderecotxt;
+    private javax.swing.JTextField endereecoClienteTxt;
     private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -295,9 +301,10 @@ public class Perfil extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel nomeClienteLabel;
+    private javax.swing.JTextField nomeClienteTxt;
     private javax.swing.JTextField nometxt;
-    private javax.swing.JLabel telefoneClienteLabel;
+    private javax.swing.JLabel perfilLabel;
+    private javax.swing.JTextField telefoneClienteTxt;
     private javax.swing.JTextField telefonetxt;
     // End of variables declaration//GEN-END:variables
 }
