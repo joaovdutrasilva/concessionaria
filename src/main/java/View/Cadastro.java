@@ -45,7 +45,6 @@ public class Cadastro extends javax.swing.JPanel {
         jLabel6.setText("Telefone:");
 
         voltarBtn.setBackground(new java.awt.Color(204, 204, 204));
-        voltarBtn.setForeground(new java.awt.Color(0, 0, 0));
         voltarBtn.setText("VOLTAR");
         voltarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -190,7 +189,9 @@ public class Cadastro extends javax.swing.JPanel {
                 && telefonetxt.getText().equalsIgnoreCase("") && senhaTxt.getText().equalsIgnoreCase("")) {
             JOptionPane.showMessageDialog(this, "Erro no cadastro", "Informações inválidas", JOptionPane.ERROR_MESSAGE);
         } else {
-            Cliente dados = new Cliente(nometxt.getText(), cpftxt.getText(), enderecotxt.getText(), emailtxt.getText(), telefonetxt.getText(), senhaTxt.getText());
+            Cliente dados = new Cliente(nometxt.getText(), cpftxt.getText(),
+                    enderecotxt.getText(), emailtxt.getText(), 
+                    telefonetxt.getText(), senhaTxt.getText(), null);
             ServicoCliente sc = new ServicoCliente();
             sc.gravarCliente(dados);
             framePrincipal.trocaPainel("tela inicial", null);

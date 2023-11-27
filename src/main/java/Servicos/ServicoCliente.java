@@ -6,6 +6,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 
 public class ServicoCliente {
 
@@ -75,13 +77,21 @@ public class ServicoCliente {
             ResultSet resultado = verifica.executeQuery();
 
             resultado.next();
+
+            Icon imagem;
+            if (resultado.getBytes("foto") != null) {
+                imagem = new ImageIcon(resultado.getBytes("foto"));
+            } else {
+                imagem = null;
+            }
             Cliente cliente = new Cliente(
                     resultado.getString("nome"),
                     resultado.getString("cpf"),
                     resultado.getString("endereco"),
                     resultado.getString("email"),
                     resultado.getString("telefone"),
-                    resultado.getString("senha"));
+                    resultado.getString("senha"),
+                    imagem);
             return cliente;
 
         } catch (SQLException ex) {
@@ -112,6 +122,39 @@ public class ServicoCliente {
             }
         } catch (SQLException ex) {
             System.out.println("erro na verificação: " + ex.getMessage());
+        }
+    }
+
+    public void atualizaFoto(byte[] foto, String cpf) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "UPDATE interdisciplinarJBT.cliente SET foto ='" + foto
+                    + "' WHERE cpf = '" + cpf + "'";
+
+            PreparedStatement insercao = c.prepareStatement(sql);
+            insercao.executeQuery();
+
+        } catch (SQLException ex) {
+            System.out.println("Erro: " + ex.getMessage());
+        }
+    }
+
+    public byte[] retornafoto(String cpf) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "SELECT foto FROM interdisciplinarJBT.cliente WHERE cpf = '" + cpf + "'";
+            PreparedStatement verifica = c.prepareStatement(sql);
+
+            ResultSet resultado = verifica.executeQuery();
+
+            resultado.next();
+
+            return resultado.getBytes("foto");
+
+        } catch (SQLException ex) {
+            System.out.println("erro ao buscar cliente");
+            ex.printStackTrace();
+            return null;
         }
     }
 }

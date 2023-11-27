@@ -1,5 +1,7 @@
 package Model;
 
+import javax.swing.Icon;
+
 public class Cliente {
 
     private String nome;
@@ -8,18 +10,24 @@ public class Cliente {
     private String email;
     private String telefone;
     private String senha;
+    private Icon foto;
 
-    public Cliente(String nome, String Cpf, String endereco, String email, String telefone, String senha) {
+    public Cliente(String nome, String Cpf, String endereco, String email, String telefone, String senha, Icon foto) {
         this.nome = nome;
         this.Cpf = Cpf;
         this.endereco = endereco;
         this.email = email;
         this.telefone = telefone;
         this.senha = senha;
+        this.foto = foto;
     }
 
-    public Cliente() {
-        
+    public Icon getFoto() {
+        return foto;
+    }
+
+    public void setFoto(Icon foto) {
+        this.foto = foto;
     }
 
     public String getNome() {

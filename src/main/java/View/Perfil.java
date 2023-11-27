@@ -2,8 +2,14 @@ package View;
 
 import Model.Cliente;
 import Servicos.ServicoCliente;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 
 public class Perfil extends javax.swing.JPanel {
 
@@ -20,6 +26,23 @@ public class Perfil extends javax.swing.JPanel {
         endereecoClienteTxt.setText(cliente.getEndereco());
         emailClienteTxt.setText(cliente.getEmail());
         telefoneClienteTxt.setText(cliente.getTelefone());
+        perfilLabel.setIcon(cliente.getFoto());
+    }
+
+    private byte[] converterImagem(File file) throws FileNotFoundException {
+        FileInputStream fis = new FileInputStream(file);
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        byte[] buf = new byte[1024];
+        try {
+            for (int readNum; (readNum = fis.read(buf)) != -1;) {
+                bos.write(buf, 0, readNum);
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        byte[] bytes = bos.toByteArray();
+
+        return bytes;
     }
 
     @SuppressWarnings("unchecked")
@@ -38,6 +61,7 @@ public class Perfil extends javax.swing.JPanel {
         endereecoClienteTxt = new javax.swing.JTextField();
         emailClienteTxt = new javax.swing.JTextField();
         telefoneClienteTxt = new javax.swing.JTextField();
+        editarImagemBtn = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         nometxt = new javax.swing.JTextField();
         enderecotxt = new javax.swing.JTextField();
@@ -58,49 +82,41 @@ public class Perfil extends javax.swing.JPanel {
         perfilLabel.setForeground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Nome:");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("CPF:");
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
         jLabel10.setText("Endereço:");
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("E-mail:");
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("Telefone:");
 
-        nomeClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
         nomeClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        nomeClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
         nomeClienteTxt.setEnabled(false);
 
-        cpfClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
         cpfClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cpfClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
         cpfClienteTxt.setEnabled(false);
 
-        endereecoClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
         endereecoClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        endereecoClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
         endereecoClienteTxt.setEnabled(false);
 
-        emailClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
         emailClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        emailClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
         emailClienteTxt.setEnabled(false);
 
-        telefoneClienteTxt.setBackground(new java.awt.Color(255, 255, 255));
         telefoneClienteTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        telefoneClienteTxt.setForeground(new java.awt.Color(0, 0, 0));
         telefoneClienteTxt.setEnabled(false);
+
+        editarImagemBtn.setText("EDITAR IMAGEM");
+        editarImagemBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                editarImagemBtnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -110,34 +126,39 @@ public class Perfil extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(perfilLabel)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel10)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel2)
-                                    .addComponent(jLabel11))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(emailClienteTxt)
-                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(cpfClienteTxt)
-                                        .addComponent(endereecoClienteTxt)
-                                        .addComponent(nomeClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                        .addContainerGap(33, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel12)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(telefoneClienteTxt)
-                        .addGap(32, 32, 32))))
+                        .addGap(32, 32, 32))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(perfilLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 5, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel10)
+                                .addComponent(jLabel3)
+                                .addComponent(jLabel2)
+                                .addComponent(jLabel11)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(emailClienteTxt)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(cpfClienteTxt)
+                                .addComponent(endereecoClienteTxt)
+                                .addComponent(nomeClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(33, Short.MAX_VALUE))))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(editarImagemBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(perfilLabel)
-                .addGap(39, 39, 39)
+                .addGap(52, 52, 52)
+                .addComponent(editarImagemBtn)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(nomeClienteTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -266,7 +287,7 @@ public class Perfil extends javax.swing.JPanel {
         Cliente cliente = new Cliente(nometxt.getText(),
                 cpfClienteTxt.getText(), enderecotxt.getText(),
                 emailtxt.getText(), telefonetxt.getText(),
-                null);
+                null, null);
 
         ServicoCliente servico = new ServicoCliente();
         servico.atualizaCliente(cliente);
@@ -282,10 +303,28 @@ public class Perfil extends javax.swing.JPanel {
         TelaAtendimento.trocaPainel("compra", null);
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void editarImagemBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarImagemBtnActionPerformed
+        try {
+            JFileChooser escolheFoto = new JFileChooser();
+            int resultado = escolheFoto.showSaveDialog(null);
+            File foto = null;
+            if (resultado == JFileChooser.APPROVE_OPTION) {
+                foto = escolheFoto.getSelectedFile();
+            }
+
+            byte[] imagemBit = converterImagem(foto);
+            ServicoCliente servico = new ServicoCliente();
+            servico.atualizaFoto(imagemBit, cpfClienteTxt.getText());
+        } catch (FileNotFoundException ex) {
+            System.err.println("Erro: " + ex);
+        }
+    }//GEN-LAST:event_editarImagemBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton atualizarBtn;
     private javax.swing.JTextField cpfClienteTxt;
+    private javax.swing.JButton editarImagemBtn;
     private javax.swing.JTextField emailClienteTxt;
     private javax.swing.JTextField emailtxt;
     private javax.swing.JTextField enderecotxt;
