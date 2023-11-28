@@ -191,7 +191,7 @@ public class Cadastro extends javax.swing.JPanel {
         } else {
             Cliente dados = new Cliente(nometxt.getText(), cpftxt.getText(),
                     enderecotxt.getText(), emailtxt.getText(), 
-                    telefonetxt.getText(), senhaTxt.getText(), null);
+                    telefonetxt.getText(), senhaTxt.getText());
             ServicoCliente sc = new ServicoCliente();
             sc.gravarCliente(dados);
             framePrincipal.trocaPainel("tela inicial", null);

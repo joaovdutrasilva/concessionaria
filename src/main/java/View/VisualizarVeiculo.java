@@ -39,6 +39,7 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(102, 102, 102));
 
@@ -59,7 +60,7 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         marcaLabel.setForeground(new java.awt.Color(255, 255, 255));
         marcaLabel.setText("jLabel2");
 
-        precoLabel.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        precoLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         precoLabel.setForeground(new java.awt.Color(255, 255, 255));
         precoLabel.setText("jLabel3");
 
@@ -153,6 +154,8 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
                 .addContainerGap(161, Short.MAX_VALUE))
         );
 
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/titulo.png"))); // NOI18N
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -160,8 +163,11 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(veiculoLabel)
-                    .addComponent(voltarBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 180, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(voltarBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel4)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
@@ -169,7 +175,9 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(voltarBtn)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(voltarBtn)
+                            .addComponent(jLabel4))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(veiculoLabel)
                         .addGap(0, 0, Short.MAX_VALUE))
@@ -195,6 +203,7 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel marcaLabel;
     private javax.swing.JLabel modeloLabel;
