@@ -32,6 +32,7 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         emailTxt = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
+        funcionarioBtn = new javax.swing.JButton();
         carroLabel = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(102, 102, 102));
@@ -76,6 +77,13 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel6.setForeground(new java.awt.Color(204, 204, 204));
         jLabel6.setText("LOGIN");
 
+        funcionarioBtn.setText("ÁREA DO FUNCIONARIO");
+        funcionarioBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                funcionarioBtnActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -94,7 +102,8 @@ public class TelaInicial extends javax.swing.JPanel {
                                 .addComponent(redefinirSenhaLabel)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                     .addComponent(emailTxt, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(senhaTxt, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                    .addComponent(senhaTxt, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(funcionarioBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -116,7 +125,9 @@ public class TelaInicial extends javax.swing.JPanel {
                 .addComponent(entrarBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cadastrarBtn)
-                .addGap(143, 143, 143))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(funcionarioBtn)
+                .addGap(114, 114, 114))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -181,11 +192,16 @@ public class TelaInicial extends javax.swing.JPanel {
         novoFrame.setVisible(true);
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
+    private void funcionarioBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_funcionarioBtnActionPerformed
+        framePrincipal.trocaPainel("funcionario", null);
+    }//GEN-LAST:event_funcionarioBtnActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cadastrarBtn;
     private javax.swing.JLabel carroLabel;
     private javax.swing.JTextField emailTxt;
     private javax.swing.JButton entrarBtn;
+    private javax.swing.JButton funcionarioBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
