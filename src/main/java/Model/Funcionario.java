@@ -71,6 +71,11 @@ public class Funcionario {
     public void setSalario(Double salario) {
         this.salario = salario;
     }
+
+    @Override
+    public String toString() {
+        return "Funcionario{" + "nome=" + nome + ", cpf=" + cpf + ", cargo=" + cargo + ", salario=" + salario + ", email=" + email + ", endereco=" + endereco + ", senha=" + senha + '}';
+    }
     
     
 }
