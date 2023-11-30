@@ -1,6 +1,7 @@
 package View;
 
 import Model.Cliente;
+import Model.Funcionario;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.util.Hashtable;
@@ -14,6 +15,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
     private static CardLayout guardaPaineis;
     private static Hashtable<String, JPanel> historicoPainel;
     private static Cliente cliente;
+    private static Funcionario funcionario;
 
     public TelaAtendimento() {
         initComponents();
@@ -26,6 +28,10 @@ public class TelaAtendimento extends javax.swing.JFrame {
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
+    }
+    
+    public void setFuncionario(Funcionario funcionario) {
+        this.funcionario = funcionario;
     }
 
     private void configuraPainel() {
