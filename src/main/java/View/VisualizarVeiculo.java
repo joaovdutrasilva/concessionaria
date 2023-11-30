@@ -191,8 +191,11 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
     }//GEN-LAST:event_voltarBtnActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        JOptionPane.showMessageDialog(this, "Parabens pela compra meu caro cliente");
-        TelaAtendimento.trocaPainel("compra", null);
+        int op = JOptionPane.showConfirmDialog(this, "Você deseja prosseguir com a compra?");
+
+        if (op == JOptionPane.YES_OPTION) {
+            TelaAtendimento.trocaPainel("pagamento", null);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
 
