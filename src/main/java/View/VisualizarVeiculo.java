@@ -41,7 +41,7 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(102, 102, 102));
+        setBackground(new java.awt.Color(255, 255, 255));
 
         voltarBtn.setText("VOLTAR");
         voltarBtn.addActionListener(new java.awt.event.ActionListener() {

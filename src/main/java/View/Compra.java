@@ -42,7 +42,7 @@ public class Compra extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         listaCarros = new javax.swing.JList<>();
 
-        setBackground(new java.awt.Color(102, 102, 102));
+        setBackground(new java.awt.Color(255, 255, 255));
 
         pesquisarTxt.setBackground(new java.awt.Color(255, 255, 255));
         pesquisarTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
