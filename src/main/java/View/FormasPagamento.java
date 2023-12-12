@@ -1,19 +1,44 @@
 package View;
 
+import Model.Cliente;
+import Model.Veiculo;
+import java.text.ParseException;
+import java.util.Date;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.ButtonGroup;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 public class FormasPagamento extends javax.swing.JPanel {
 
     private ButtonGroup btnGroup;
+    Cliente cliente;
+    Veiculo veiculo;
 
-    public FormasPagamento() {
+    public FormasPagamento(Cliente cliente, Veiculo veiculo) {
         initComponents();
         btnGroup = new ButtonGroup();
         btnGroup.add(pixBtn);
         btnGroup.add(CartaoBtn);
+        this.cliente = cliente;
+        this.veiculo = veiculo;
+        preencheDadosCliente(this.cliente);
+        preencheDadosVeiculo(this.veiculo);
+        
+    }
 
+    private void preencheDadosCliente(Cliente cliente) {
+        compradorTxt.setText(cliente.getNome());
+        cpfCompTxt.setText(cliente.getCpf());
+    }
+
+    private void preencheDadosVeiculo(Veiculo veiculo) {
+        veiculoTxt.setText(veiculo.getModelo());
+        valorTxt.setText(veiculo.getPreco() + "");
     }
 
     @SuppressWarnings("unchecked")
@@ -36,11 +61,21 @@ public class FormasPagamento extends javax.swing.JPanel {
         dataValidadeLbl = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        confirmarBtn = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        compradorLbl = new javax.swing.JLabel();
+        cpfCompLbl = new javax.swing.JLabel();
+        veiculoLbl = new javax.swing.JLabel();
+        valorLbl = new javax.swing.JLabel();
+        compradorTxt = new javax.swing.JTextField();
+        veiculoTxt = new javax.swing.JTextField();
+        cpfCompTxt = new javax.swing.JTextField();
+        valorTxt = new javax.swing.JTextField();
 
-        setBackground(new java.awt.Color(102, 102, 102));
+        setBackground(new java.awt.Color(255, 255, 255));
 
         jButton1.setBackground(new java.awt.Color(204, 204, 204));
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("VOLTAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -48,11 +83,11 @@ public class FormasPagamento extends javax.swing.JPanel {
             }
         });
 
+        jLabel1.setBackground(new java.awt.Color(0, 0, 0));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Selecione a forma de pagamento:");
 
-        pixBtn.setForeground(new java.awt.Color(255, 255, 255));
+        pixBtn.setBackground(new java.awt.Color(255, 255, 255));
         pixBtn.setText("Pix");
         pixBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -60,7 +95,7 @@ public class FormasPagamento extends javax.swing.JPanel {
             }
         });
 
-        CartaoBtn.setForeground(new java.awt.Color(255, 255, 255));
+        CartaoBtn.setBackground(new java.awt.Color(255, 255, 255));
         CartaoBtn.setText("Cartão de crédito");
         CartaoBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -68,10 +103,11 @@ public class FormasPagamento extends javax.swing.JPanel {
             }
         });
 
+        jLabel2.setBackground(new java.awt.Color(0, 0, 0));
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Dados do cartão de crédito");
+        jLabel2.setText("Dados da compra");
 
+        nomePortTxt.setBackground(new java.awt.Color(153, 153, 153));
         nomePortTxt.setForeground(new java.awt.Color(204, 204, 204));
         nomePortTxt.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -79,10 +115,13 @@ public class FormasPagamento extends javax.swing.JPanel {
             }
         });
 
+        numeroTxt.setBackground(new java.awt.Color(153, 153, 153));
         numeroTxt.setForeground(new java.awt.Color(204, 204, 204));
 
+        agenciaTxt.setBackground(new java.awt.Color(153, 153, 153));
         agenciaTxt.setForeground(new java.awt.Color(204, 204, 204));
 
+        dataValidadeTxt.setBackground(new java.awt.Color(153, 153, 153));
         dataValidadeTxt.setForeground(new java.awt.Color(204, 204, 204));
         try {
             dataValidadeTxt.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -90,105 +129,197 @@ public class FormasPagamento extends javax.swing.JPanel {
             ex.printStackTrace();
         }
 
-        NomeLbl.setForeground(new java.awt.Color(255, 255, 255));
+        NomeLbl.setBackground(new java.awt.Color(0, 0, 0));
         NomeLbl.setText("Nome");
 
-        AgenciaLbl.setForeground(new java.awt.Color(255, 255, 255));
+        AgenciaLbl.setBackground(new java.awt.Color(0, 0, 0));
         AgenciaLbl.setText("Agência");
 
-        NumeroLbl.setForeground(new java.awt.Color(255, 255, 255));
+        NumeroLbl.setBackground(new java.awt.Color(0, 0, 0));
         NumeroLbl.setText("Número");
 
-        dataValidadeLbl.setForeground(new java.awt.Color(255, 255, 255));
+        dataValidadeLbl.setBackground(new java.awt.Color(0, 0, 0));
         dataValidadeLbl.setText("Data de validade");
 
+        jLabel3.setBackground(new java.awt.Color(0, 0, 0));
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("PIX");
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sla.png"))); // NOI18N
+
+        confirmarBtn.setBackground(new java.awt.Color(204, 204, 204));
+        confirmarBtn.setText("CONFIRMAR");
+        confirmarBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                confirmarBtnActionPerformed(evt);
+            }
+        });
+
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/titulo.png"))); // NOI18N
+
+        jLabel6.setBackground(new java.awt.Color(0, 0, 0));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel6.setText("Dados do cartão de crédito");
+
+        compradorLbl.setBackground(new java.awt.Color(0, 0, 0));
+        compradorLbl.setText("Comprador");
+
+        cpfCompLbl.setBackground(new java.awt.Color(0, 0, 0));
+        cpfCompLbl.setText("CPF do comprador");
+
+        veiculoLbl.setBackground(new java.awt.Color(0, 0, 0));
+        veiculoLbl.setText("Veículo");
+
+        valorLbl.setBackground(new java.awt.Color(0, 0, 0));
+        valorLbl.setText("Valor");
+
+        compradorTxt.setBackground(new java.awt.Color(153, 153, 153));
+        compradorTxt.setForeground(new java.awt.Color(204, 204, 204));
+        compradorTxt.setEnabled(false);
+        compradorTxt.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                compradorTxtActionPerformed(evt);
+            }
+        });
+
+        veiculoTxt.setBackground(new java.awt.Color(153, 153, 153));
+        veiculoTxt.setForeground(new java.awt.Color(204, 204, 204));
+        veiculoTxt.setEnabled(false);
+
+        cpfCompTxt.setBackground(new java.awt.Color(153, 153, 153));
+        cpfCompTxt.setForeground(new java.awt.Color(204, 204, 204));
+        cpfCompTxt.setEnabled(false);
+
+        valorTxt.setBackground(new java.awt.Color(153, 153, 153));
+        valorTxt.setForeground(new java.awt.Color(204, 204, 204));
+        valorTxt.setEnabled(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(86, 86, 86)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(37, 37, 37)
-                        .addComponent(jLabel3))
-                    .addComponent(jButton1)
-                    .addComponent(pixBtn)
-                    .addComponent(jLabel1)
+                        .addGap(26, 26, 26)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel5)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(pixBtn)
+                                .addComponent(jLabel1)
+                                .addComponent(CartaoBtn))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addComponent(jLabel4))
-                    .addComponent(CartaoBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(150, 150, 150))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(81, 81, 81)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(NomeLbl)
-                            .addComponent(AgenciaLbl)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGap(30, 30, 30)
+                                .addComponent(jLabel3))
+                            .addComponent(jLabel4))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 152, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(numeroTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(NumeroLbl)
-                                    .addComponent(dataValidadeLbl))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(NomeLbl)
+                                        .addComponent(AgenciaLbl)))
+                                .addGap(58, 58, 58)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(14, 14, 14)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(agenciaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(numeroTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(nomePortTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(dataValidadeTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                        .addGap(67, 67, 67))))
+                                    .addComponent(nomePortTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(agenciaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jButton1))
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addComponent(dataValidadeLbl)
+                            .addGap(18, 18, 18)
+                            .addComponent(dataValidadeTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(confirmarBtn, javax.swing.GroupLayout.Alignment.TRAILING))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cpfCompLbl)
+                            .addComponent(veiculoLbl)
+                            .addComponent(compradorLbl)
+                            .addComponent(valorLbl))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addComponent(veiculoTxt, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                                        .addComponent(cpfCompTxt, javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(compradorTxt))
+                                    .addGap(13, 13, 13)))
+                            .addComponent(valorTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(95, 95, 95)
+                        .addComponent(jLabel6)))
+                .addGap(22, 22, 22))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(jButton1)
-                        .addGap(40, 40, 40))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel2)
-                        .addGap(18, 18, 18)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel5)
+                        .addGap(45, 45, 45)
                         .addComponent(jLabel1)
                         .addGap(17, 17, 17)
-                        .addComponent(pixBtn))
+                        .addComponent(pixBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(CartaoBtn)
+                        .addGap(49, 49, 49))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(22, 22, 22)
+                        .addContainerGap()
+                        .addComponent(jButton1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel6)
+                        .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(nomePortTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(NomeLbl))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(AgenciaLbl)
-                    .addComponent(agenciaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(CartaoBtn))
-                .addGap(29, 29, 29)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(numeroTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(NumeroLbl))
-                .addGap(34, 34, 34)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(dataValidadeLbl)
-                    .addComponent(dataValidadeTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel4)
-                .addGap(101, 101, 101))
+                            .addComponent(NomeLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(agenciaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(AgenciaLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(numeroTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(NumeroLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dataValidadeTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dataValidadeLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(confirmarBtn)
+                        .addGap(54, 54, 54)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel4))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(compradorTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(compradorLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cpfCompTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cpfCompLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(veiculoTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(veiculoLbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(valorLbl)
+                            .addComponent(valorTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -220,6 +351,48 @@ public class FormasPagamento extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_nomePortTxtActionPerformed
 
+    private void compradorTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_compradorTxtActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_compradorTxtActionPerformed
+
+    private void confirmarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmarBtnActionPerformed
+
+        String agencia = agenciaTxt.getText();
+        int quantAgencia = agencia.length();
+        String num = numeroTxt.getText();
+        int quantNum = num.length();
+
+        //não consegui pegar a data atual pra fazer a comparação com a data de validade 
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+        try {
+            Date data = sdf.parse(dataValidadeTxt.getText());
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(data);
+            int ano = cal.get(Calendar.YEAR);
+            int mes = cal.get(Calendar.MONTH);
+            int dia = cal.get(Calendar.DAY_OF_MONTH);
+            cal.setTime(new Date());
+            int anoAtual = cal.get(Calendar.YEAR);
+            int mesAtual = cal.get(Calendar.MONTH);
+            int diaAtual = cal.get(Calendar.DAY_OF_MONTH);
+
+            if (ano >= anoAtual && mes >= mesAtual && dia >= diaAtual) {
+                //nao esta vencido
+                if (quantAgencia == 3 && (quantNum == 13 || quantNum == 16)) {
+                    JOptionPane.showMessageDialog(this, "Compra bem sucedida!");
+                }else{
+                    System.err.println("erro nas informações");
+                }
+            }else{
+                System.err.println("cartão vencido");
+            }
+        } catch (ParseException ex) {
+            ex.printStackTrace();
+            System.err.println("erro na data");
+        }
+    }//GEN-LAST:event_confirmarBtnActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AgenciaLbl;
     private javax.swing.JRadioButton CartaoBtn;
@@ -227,6 +400,11 @@ public class FormasPagamento extends javax.swing.JPanel {
     private javax.swing.JLabel NumeroLbl;
     private javax.swing.JTextField agenciaTxt;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JLabel compradorLbl;
+    private javax.swing.JTextField compradorTxt;
+    private javax.swing.JButton confirmarBtn;
+    private javax.swing.JLabel cpfCompLbl;
+    private javax.swing.JTextField cpfCompTxt;
     private javax.swing.JLabel dataValidadeLbl;
     private javax.swing.JFormattedTextField dataValidadeTxt;
     private javax.swing.JButton jButton1;
@@ -234,8 +412,14 @@ public class FormasPagamento extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JTextField nomePortTxt;
     private javax.swing.JTextField numeroTxt;
     private javax.swing.JRadioButton pixBtn;
+    private javax.swing.JLabel valorLbl;
+    private javax.swing.JTextField valorTxt;
+    private javax.swing.JLabel veiculoLbl;
+    private javax.swing.JTextField veiculoTxt;
     // End of variables declaration//GEN-END:variables
 }

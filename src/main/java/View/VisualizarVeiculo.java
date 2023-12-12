@@ -1,5 +1,6 @@
 package View;
 
+import Model.Cliente;
 import Model.Veiculo;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -7,11 +8,17 @@ import javax.swing.JOptionPane;
 
 public class VisualizarVeiculo extends javax.swing.JPanel {
 
-    public VisualizarVeiculo() {
+    Cliente cliente;
+    Veiculo veiculoAtual;
+
+    public VisualizarVeiculo(Cliente cliente, Veiculo veiculoAtual) {
         initComponents();
+        this.cliente = cliente;
+        this.veiculoAtual = veiculoAtual;
+        mostraVeiculo();
     }
 
-    public void mostraVeiculo(Veiculo veiculoAtual) {
+    private void mostraVeiculo() {
         Icon veiculo = new ImageIcon("src\\main\\resources\\" + veiculoAtual.getModelo() + ".png");
         veiculoLabel.setIcon(veiculo);
         marcaLabel.setText(veiculoAtual.getMarca());
@@ -64,9 +71,7 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         precoLabel.setForeground(new java.awt.Color(255, 255, 255));
         precoLabel.setText("jLabel3");
 
-        jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("COMPRAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -194,7 +199,8 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         int op = JOptionPane.showConfirmDialog(this, "Você deseja prosseguir com a compra?");
 
         if (op == JOptionPane.YES_OPTION) {
-            TelaAtendimento.trocaPainel("pagamento", null);
+            FormasPagamento pagamento = new FormasPagamento(cliente, veiculoAtual);
+            TelaAtendimento.trocaPainel("pagamento", pagamento);
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 

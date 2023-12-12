@@ -44,7 +44,6 @@ public class Cadastro extends javax.swing.JPanel {
         jLabel6.setText("Telefone:");
 
         voltarBtn.setBackground(new java.awt.Color(204, 204, 204));
-        voltarBtn.setForeground(new java.awt.Color(0, 0, 0));
         voltarBtn.setText("VOLTAR");
         voltarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

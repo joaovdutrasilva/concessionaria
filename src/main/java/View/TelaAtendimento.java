@@ -20,16 +20,15 @@ public class TelaAtendimento extends javax.swing.JFrame {
     public TelaAtendimento() {
         initComponents();
         configuraPainel();
-        trocaPainel("pagamento", new FormasPagamento());
+
         trocaPainel("perfil", new Perfil());
-        trocaPainel("visualizar", new VisualizarVeiculo());
-        trocaPainel("compra", new Compra());
     }
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
+        trocaPainel("compra", new Compra(this.cliente));
     }
-    
+
     public void setFuncionario(Funcionario funcionario) {
         this.funcionario = funcionario;
     }

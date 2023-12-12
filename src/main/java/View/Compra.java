@@ -1,5 +1,6 @@
 package View;
 
+import Model.Cliente;
 import Model.Veiculo;
 import Servicos.ServicoVeiculos;
 import java.awt.Color;
@@ -9,9 +10,12 @@ import javax.swing.DefaultListModel;
 
 public class Compra extends javax.swing.JPanel {
 
-    public Compra() {
+    Cliente cliente;
+    
+    public Compra(Cliente cliente) {
         initComponents();
         anuciarCarros();
+        this.cliente = cliente;
     }
 
     Vector<String> filtroCarros = new Vector<>();
@@ -44,7 +48,6 @@ public class Compra extends javax.swing.JPanel {
 
         setBackground(new java.awt.Color(255, 255, 255));
 
-        pesquisarTxt.setBackground(new java.awt.Color(255, 255, 255));
         pesquisarTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pesquisarTxt.setForeground(new java.awt.Color(204, 204, 204));
         pesquisarTxt.setText("Pesquisar");
@@ -142,7 +145,6 @@ public class Compra extends javax.swing.JPanel {
 
         procurarBtn.setBackground(new java.awt.Color(204, 204, 204));
         procurarBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        procurarBtn.setForeground(new java.awt.Color(0, 0, 0));
         procurarBtn.setText("Procurar");
         procurarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -397,9 +399,7 @@ public class Compra extends javax.swing.JPanel {
     }//GEN-LAST:event_nissanCheckActionPerformed
 
     private void selecionaVeiculo(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_selecionaVeiculo
-        VisualizarVeiculo telaVeiculo = new VisualizarVeiculo();
-        telaVeiculo.mostraVeiculo(listaCarros.getSelectedValue());
-        TelaAtendimento.removePainel("visualizar");
+        VisualizarVeiculo telaVeiculo = new VisualizarVeiculo(cliente, listaCarros.getSelectedValue());
         TelaAtendimento.trocaPainel("visualizar", telaVeiculo);
     }//GEN-LAST:event_selecionaVeiculo
 

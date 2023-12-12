@@ -1,7 +1,5 @@
 package Model;
 
-import javax.swing.Icon;
-
 public class Cliente {
 
     private String nome;
@@ -18,6 +16,10 @@ public class Cliente {
         this.email = email;
         this.telefone = telefone;
         this.senha = senha;
+    }
+
+    public Cliente() {
+        
     }
 
     public String getNome() {
