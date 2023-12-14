@@ -400,6 +400,7 @@ public class Compra extends javax.swing.JPanel {
 
     private void selecionaVeiculo(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_selecionaVeiculo
         VisualizarVeiculo telaVeiculo = new VisualizarVeiculo(cliente, listaCarros.getSelectedValue());
+        TelaAtendimento.removePainel("visualizar");
         TelaAtendimento.trocaPainel("visualizar", telaVeiculo);
     }//GEN-LAST:event_selecionaVeiculo
 

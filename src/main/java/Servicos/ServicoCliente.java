@@ -2,6 +2,7 @@ package Servicos;
 
 import Model.Cliente;
 import Conexao.Conexao;
+import Model.Imagem;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -113,6 +114,53 @@ public class ServicoCliente {
             }
         } catch (SQLException ex) {
             System.out.println("erro na verificação: " + ex.getMessage());
+        }
+    }
+
+    public void cadastrarImagem(Imagem imagemByte, String endereco, String email) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String slq = "UPDATE interdisciplinarjbt.cliente SET imagem = '" + imagemByte + "' WHERE email = '" + email + "'";
+
+            PreparedStatement trans = c.prepareStatement(slq);
+            trans.executeQuery();
+            
+        } catch (SQLException ex) {
+            System.err.println("Erro ao cadastrar imagem: ");
+            ex.printStackTrace();
+        }
+    }
+
+    public Imagem consultarImagem(String email) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String slq = "SELECT imagem FROM interdisciplinarjbt.cliente WHERE email = '" + email + "'";
+
+            PreparedStatement trans = c.prepareStatement(slq);
+
+            ResultSet resultado = trans.executeQuery();
+            resultado.next();
+
+            Imagem imagem = new Imagem(resultado.getBytes("imagem"));
+            return imagem;
+
+        } catch (SQLException ex) {
+            System.err.println("Erro ao consultar imagem: " + ex);
+            return null;
+        }
+    }
+
+    public void deletaImagem(String email) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String slq = "UPDATE interdisciplinarjbt.cliente SET imagem = null WHERE email = '" + email + "'";
+
+            PreparedStatement trans = c.prepareStatement(slq);
+            trans.executeQuery();
+
+        } catch (SQLException ex) {
+            System.err.println("Erro ao deletar imagem: ");
+            ex.printStackTrace();
         }
     }
 }
