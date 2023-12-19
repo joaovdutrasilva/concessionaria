@@ -189,7 +189,7 @@ public class TelaInicial extends javax.swing.JPanel {
     }//GEN-LAST:event_redefinirSenhaLabelMouseClicked
 
     private void cadastroLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_cadastroLabelMouseClicked
-        FramePrincipal.trocaPainel("cadastrar", null);
+        framePrincipal.trocaPainel("cadastrar", null);
     }//GEN-LAST:event_cadastroLabelMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

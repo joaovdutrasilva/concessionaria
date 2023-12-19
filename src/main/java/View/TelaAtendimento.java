@@ -166,7 +166,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
     }
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        FramePrincipal framePrincipal = new FramePrincipal();
+        framePrincipal framePrincipal = new framePrincipal();
         framePrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jMenuItem1ActionPerformed

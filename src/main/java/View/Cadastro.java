@@ -197,12 +197,12 @@ public class Cadastro extends javax.swing.JPanel {
                     telefonetxt.getText(), senhaTxt.getText());
             ServicoCliente sc = new ServicoCliente();
             sc.gravarCliente(dados);
-            FramePrincipal.trocaPainel("tela inicial", null);
+            framePrincipal.trocaPainel("tela inicial", null);
         }
     }//GEN-LAST:event_cadastrarBtnActionPerformed
 
     private void voltarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarBtnActionPerformed
-        FramePrincipal.trocaPainel("tela inicial", null);
+        framePrincipal.trocaPainel("tela inicial", null);
     }//GEN-LAST:event_voltarBtnActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
