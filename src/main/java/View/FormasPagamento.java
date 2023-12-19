@@ -28,7 +28,7 @@ public class FormasPagamento extends javax.swing.JPanel {
         this.veiculo = veiculo;
         preencheDadosCliente(this.cliente);
         preencheDadosVeiculo(this.veiculo);
-        
+
     }
 
     private void preencheDadosCliente(Cliente cliente) {
@@ -128,6 +128,11 @@ public class FormasPagamento extends javax.swing.JPanel {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
+        dataValidadeTxt.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dataValidadeTxtActionPerformed(evt);
+            }
+        });
 
         NomeLbl.setBackground(new java.awt.Color(0, 0, 0));
         NomeLbl.setText("Nome");
@@ -361,8 +366,10 @@ public class FormasPagamento extends javax.swing.JPanel {
         int quantAgencia = agencia.length();
         String num = numeroTxt.getText();
         int quantNum = num.length();
-
-        //não consegui pegar a data atual pra fazer a comparação com a data de validade 
+        
+        if (pixBtn.isSelected()) {
+            JOptionPane.showMessageDialog(this, "Compra bem sucedida! Favor enviar o comprovante pelo nosso E-mail");
+        }else{
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
         try {
@@ -381,17 +388,22 @@ public class FormasPagamento extends javax.swing.JPanel {
                 //nao esta vencido
                 if (quantAgencia == 3 && (quantNum == 13 || quantNum == 16)) {
                     JOptionPane.showMessageDialog(this, "Compra bem sucedida!");
-                }else{
+                } else {
                     System.err.println("erro nas informações");
                 }
-            }else{
+            } else {
                 System.err.println("cartão vencido");
             }
         } catch (ParseException ex) {
             ex.printStackTrace();
             System.err.println("erro na data");
+            }
         }
     }//GEN-LAST:event_confirmarBtnActionPerformed
+
+    private void dataValidadeTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dataValidadeTxtActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dataValidadeTxtActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AgenciaLbl;

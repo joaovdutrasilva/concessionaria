@@ -20,8 +20,9 @@ public class TelaAtendimento extends javax.swing.JFrame {
     public TelaAtendimento() {
         initComponents();
         configuraPainel();
-
         trocaPainel("perfil", new Perfil());
+        trocaPainel("visualiza funcionario", new VisualizaFuncionario());
+        trocaPainel("opcoes funcionario", new OpcoesFuncionario());
     }
 
     public void setCliente(Cliente cliente) {
@@ -129,11 +130,11 @@ public class TelaAtendimento extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 980, Short.MAX_VALUE)
+            .addGap(0, 1200, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 577, Short.MAX_VALUE)
+            .addGap(0, 677, Short.MAX_VALUE)
         );
 
         pack();
@@ -165,7 +166,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
     }
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        framePrincipal framePrincipal = new framePrincipal();
+        FramePrincipal framePrincipal = new FramePrincipal();
         framePrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jMenuItem1ActionPerformed

@@ -138,7 +138,7 @@ public class MudaSenha extends javax.swing.JPanel {
             ServicoCliente servico = new ServicoCliente();
             servico.mudaSenha(emailtxt.getText(), novaSenhatxt.getText());
             JOptionPane.showMessageDialog(this, "Senha atualizada");
-            framePrincipal.trocaPainel("tela inicial", null);
+            FramePrincipal.trocaPainel("tela inicial", null);
         } else {
             JOptionPane.showMessageDialog(this, "A senha não está igual");
         }

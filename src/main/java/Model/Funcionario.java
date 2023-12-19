@@ -20,6 +20,10 @@ public class Funcionario {
         this.senha = senha;
     }
 
+    public Funcionario() {
+        
+    }
+
     public String getEmail() {
         return email;
     }
@@ -74,7 +78,7 @@ public class Funcionario {
 
     @Override
     public String toString() {
-        return "Funcionario{" + "nome=" + nome + ", cpf=" + cpf + ", cargo=" + cargo + ", salario=" + salario + ", email=" + email + ", endereco=" + endereco + ", senha=" + senha + '}';
+        return nome + " | " + email + " | " + cargo;
     }
     
     

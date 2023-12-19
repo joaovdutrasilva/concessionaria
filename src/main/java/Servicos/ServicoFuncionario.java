@@ -3,10 +3,12 @@ package Servicos;
 import Conexao.Conexao;
 import Model.Cliente;
 import Model.Funcionario;
+import Model.Veiculo;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class ServicoFuncionario {
 
@@ -63,6 +65,31 @@ public class ServicoFuncionario {
         } catch (SQLException ex) {
             System.out.println("erro na verificação: " + ex.getMessage());
             return false;
+        }
+    }
+    
+    public ArrayList<Funcionario> mostraFuncionarios() {
+        try {
+            ArrayList<Funcionario> retorno = new ArrayList<>();
+            Connection c = Conexao.obeterConexao();
+            String sql = "SELECT * FROM interdisciplinarjbt.funcionario";
+            PreparedStatement pesquisar = c.prepareStatement(sql);
+            ResultSet resultado = pesquisar.executeQuery();
+            while (resultado.next()) {
+                Funcionario funcionario = new Funcionario();
+                funcionario.setCargo(resultado.getString("cargo"));
+                funcionario.setEmail(resultado.getString("email"));
+                funcionario.setEndereco(resultado.getString("endereco"));
+                funcionario.setNome(resultado.getString("nome"));
+                funcionario.setSalario(resultado.getDouble("salario"));
+                funcionario.setSenha(resultado.getString("senha"));
+                retorno.add(funcionario);
+            }
+            c.close();
+            return retorno;
+        } catch (SQLException ex) {
+            System.err.println("Erro ao pesquisar veiculo");
+            return null;
         }
     }
 
