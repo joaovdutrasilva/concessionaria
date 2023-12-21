@@ -153,9 +153,9 @@ public class TelaFuncionario extends javax.swing.JPanel {
 
         if (verificacao) {
             Funcionario funcionario = servico.buscaFuncionario(emailFuncionarioTxt.getText());
-            TelaAtendimento telaAtendimento = new TelaAtendimento();
-            telaAtendimento.setFuncionario(funcionario);
-            telaAtendimento.setVisible(true);
+            FrameFuncionario frame = new FrameFuncionario();
+            frame.setFuncionario(funcionario);
+            frame.setVisible(true);
             JFrame frameParent = (JFrame) SwingUtilities.getWindowAncestor(this);
             frameParent.dispose();
         } else {
@@ -163,7 +163,8 @@ public class TelaFuncionario extends javax.swing.JPanel {
         }
         emailFuncionarioTxt.setText("");
         senhaFuncionarioTxt.setText("");
-        TelaAtendimento.trocaPainel("opcoes funcionario", null);
+        
+        FrameFuncionario.trocaPainel("opcoes funcionario", null);
     }//GEN-LAST:event_jButton1ActionPerformed
 
 

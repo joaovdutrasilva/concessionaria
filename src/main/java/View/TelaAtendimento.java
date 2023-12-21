@@ -21,8 +21,6 @@ public class TelaAtendimento extends javax.swing.JFrame {
         initComponents();
         configuraPainel();
         trocaPainel("perfil", new Perfil());
-        trocaPainel("visualiza funcionario", new VisualizaFuncionario());
-        trocaPainel("opcoes funcionario", new OpcoesFuncionario());
     }
 
     public void setCliente(Cliente cliente) {
