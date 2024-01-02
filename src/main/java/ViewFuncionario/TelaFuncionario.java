@@ -155,6 +155,8 @@ public class TelaFuncionario extends javax.swing.JPanel {
             Funcionario funcionario = servico.buscaFuncionario(emailFuncionarioTxt.getText());
             FrameFuncionario frame = new FrameFuncionario();
             frame.setFuncionario(funcionario);
+            OpcoesFuncionario dados = new OpcoesFuncionario();
+            dados.setFuncionario(funcionario);
             frame.setVisible(true);
             JFrame frameParent = (JFrame) SwingUtilities.getWindowAncestor(this);
             frameParent.dispose();

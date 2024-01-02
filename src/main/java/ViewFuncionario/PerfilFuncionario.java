@@ -107,6 +107,7 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         jButton1 = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
+        setEnabled(false);
         setPreferredSize(new java.awt.Dimension(968, 543));
         setLayout(null);
 
@@ -138,6 +139,18 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Telefone: ");
 
+        cpfTxt.setEnabled(false);
+
+        cargoTxt.setEnabled(false);
+
+        salarioTxt.setEnabled(false);
+
+        emailTxt.setEnabled(false);
+
+        enderecoTxt.setEnabled(false);
+
+        telefoneTxt.setEnabled(false);
+
         nomeLabel.setFont(new java.awt.Font("Microsoft YaHei UI Light", 0, 14)); // NOI18N
         nomeLabel.setForeground(new java.awt.Color(0, 0, 0));
         nomeLabel.setText("NOME:");
@@ -149,6 +162,11 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("SAIR");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -247,6 +265,10 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         add(jPanel1);
         jPanel1.setBounds(-100, 0, 1204, 696);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        FrameFuncionario.trocaPainel("opcoes funcionario", null);
+    }//GEN-LAST:event_jButton1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

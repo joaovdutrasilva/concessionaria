@@ -2,6 +2,7 @@ package ViewFuncionario;
 
 import Model.Funcionario;
 import Servicos.ServicoFuncionario;
+import ViewCliente.framePrincipal;
 
 public class OpcoesFuncionario extends javax.swing.JPanel {
 
@@ -9,6 +10,10 @@ public class OpcoesFuncionario extends javax.swing.JPanel {
 
     public OpcoesFuncionario() {
         initComponents();
+    }
+    
+    public void setFuncionario(Funcionario funcionario) {
+        this.funcionario = funcionario;
     }
     
     @SuppressWarnings("unchecked")
@@ -111,7 +116,8 @@ public class OpcoesFuncionario extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        FrameFuncionario.trocaPainel("servico funcionario", null);
+        framePrincipal framePrincipal = new framePrincipal();
+        framePrincipal.setVisible(true);
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
@@ -120,9 +126,9 @@ public class OpcoesFuncionario extends javax.swing.JPanel {
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         PerfilFuncionario perfil = new PerfilFuncionario();
-        ServicoFuncionario sf = new ServicoFuncionario();
         perfil.preencheDados(funcionario);
-        FrameFuncionario.trocaPainel("perfil funcionario", null);
+        FrameFuncionario.removePainel("perfil funcionario");
+        FrameFuncionario.trocaPainel("perfil funcionario", perfil);
     }//GEN-LAST:event_jButton4ActionPerformed
 
 

@@ -2,9 +2,6 @@ package ViewCliente;
 
 import Model.Cliente;
 import Servicos.ServicoCliente;
-import java.awt.Color;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -12,8 +9,7 @@ import javax.swing.SwingUtilities;
 public class TelaInicial extends javax.swing.JPanel {
 
     public TelaInicial() {
-        initComponents();
-        
+        initComponents();   
     }
 
     @SuppressWarnings("unchecked")
