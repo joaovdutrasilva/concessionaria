@@ -2,8 +2,6 @@ package ViewCliente;
 
 import Model.Cliente;
 import Servicos.ServicoCliente;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class Cadastro extends javax.swing.JPanel {

@@ -180,6 +180,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         Perfil perfil = new Perfil();
         perfil.preencheDados(cliente);
+        perfil.mostraImagem();
         removePainel("perfil");
         trocaPainel("perfil", perfil);
     }//GEN-LAST:event_jMenuItem2ActionPerformed

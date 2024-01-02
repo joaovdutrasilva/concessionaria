@@ -1,22 +1,9 @@
 package ViewFuncionario;
 
 import Model.Funcionario;
-import Model.Imagem;
-import Servicos.ServicoCliente;
-import Servicos.ServicoFuncionario;
-import java.awt.Image;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
 
 public class PerfilFuncionario extends javax.swing.JPanel {
-    
+
     public PerfilFuncionario() {
         initComponents();
     }
@@ -32,56 +19,6 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         telefoneTxt.setText(funcionario.getTelefone());
     }
 
-    public void adicionarImagemDoBanco() {
-        ServicoCliente servicos = new ServicoCliente();
-        Imagem imagemBanco = servicos.consultarImagem(emailTxt.getText());
-
-        if (imagemBanco != null) {
-            ByteArrayInputStream bites = new ByteArrayInputStream(imagemBanco.getImagemByte());
-            try {
-                BufferedImage img = ImageIO.read(bites);
-                ImageIcon imgConvertida = new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH));
-
-                //labelperfil.setIcon(new ImageIcon(imgConvertida));
-                perfilImagem.setIcon(imgConvertida);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-
-        }
-
-    }
-    
-    public byte[] converterImagemParaByte(File file) throws FileNotFoundException {
-        FileInputStream fis = new FileInputStream(file);
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        byte[] buf = new byte[1024];
-        try {
-            for (int readNum; (readNum = fis.read(buf)) != -1;) {
-                bos.write(buf, 0, readNum);
-            }
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        byte[] bytes = bos.toByteArray();
-
-        return bytes;
-    }
-
-    public void cadastrarImagem(ServicoFuncionario sf, Imagem imgembyte, String endereco, File arquivo) {
-
-        sf.cadastrarImagem(imgembyte, endereco, emailTxt.getText());
-
-        BufferedImage img = null;
-        try {
-            img = ImageIO.read(arquivo);
-            Image imgFinal = img.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-            perfilImagem.setIcon(new ImageIcon(imgFinal));
-        } catch (IOException ex) {
-            
-        }
-    }
-    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -269,7 +206,6 @@ public class PerfilFuncionario extends javax.swing.JPanel {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         FrameFuncionario.trocaPainel("opcoes funcionario", null);
     }//GEN-LAST:event_jButton1ActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField cargoTxt;

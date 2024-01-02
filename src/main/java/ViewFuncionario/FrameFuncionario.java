@@ -1,8 +1,6 @@
-
 package ViewFuncionario;
 
 import Model.Funcionario;
-import ViewCliente.AdicionaVeiculo;
 import ViewCliente.framePrincipal;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -11,7 +9,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
 public class FrameFuncionario extends javax.swing.JFrame {
-    
+
     private static JScrollPane painelRolagem;
     private static JPanel painelTroca;
     private static CardLayout guardaPaineis;
@@ -26,7 +24,7 @@ public class FrameFuncionario extends javax.swing.JFrame {
         trocaPainel("perfil funcionario", new PerfilFuncionario());
         trocaPainel("opcoes funcionario", new OpcoesFuncionario());
     }
-    
+
     private void configuraPainel() {
         this.setLayout(new BorderLayout());
 
@@ -39,11 +37,11 @@ public class FrameFuncionario extends javax.swing.JFrame {
 
         painelRolagem.setViewportView(this.painelTroca);
     }
-    
+
     public void setFuncionario(Funcionario funcionario) {
         this.funcionario = funcionario;
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -119,13 +117,13 @@ public class FrameFuncionario extends javax.swing.JFrame {
             }
         });
     }
-    
+
     public static void removePainel(String nome) {
         if (historicoPainel.containsKey(nome)) {
             historicoPainel.remove(nome);
         }
     }
-    
+
     public static void trocaPainel(String nome, JPanel novoPainel) {
         if (!historicoPainel.containsKey(nome) && novoPainel != null) {
 

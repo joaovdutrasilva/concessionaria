@@ -1,4 +1,3 @@
-
 package ViewFuncionario;
 
 import Model.Funcionario;
@@ -8,13 +7,12 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
-
 public class TelaFuncionario extends javax.swing.JPanel {
 
     public TelaFuncionario() {
         initComponents();
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -165,7 +163,7 @@ public class TelaFuncionario extends javax.swing.JPanel {
         }
         emailFuncionarioTxt.setText("");
         senhaFuncionarioTxt.setText("");
-        
+
         FrameFuncionario.trocaPainel("opcoes funcionario", null);
     }//GEN-LAST:event_jButton1ActionPerformed
 

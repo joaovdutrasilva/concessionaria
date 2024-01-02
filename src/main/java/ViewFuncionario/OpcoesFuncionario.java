@@ -1,7 +1,6 @@
 package ViewFuncionario;
 
 import Model.Funcionario;
-import Servicos.ServicoFuncionario;
 import ViewCliente.framePrincipal;
 
 public class OpcoesFuncionario extends javax.swing.JPanel {

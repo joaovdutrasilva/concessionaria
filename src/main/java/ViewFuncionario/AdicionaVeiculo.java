@@ -1,14 +1,10 @@
-package ViewCliente;
+package ViewFuncionario;
 
-import ViewFuncionario.FrameFuncionario;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.imageio.ImageIO;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -204,14 +200,12 @@ public class AdicionaVeiculo extends javax.swing.JPanel {
             try {
                 BufferedImage img = ImageIO.read(imagem);
                 ImageIcon imagemConvertida = new ImageIcon(img.getScaledInstance(500, 500, Image.SCALE_SMOOTH));
-                
 
             } catch (IOException ex) {
 
             }
         }
     }//GEN-LAST:event_jButton1ActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

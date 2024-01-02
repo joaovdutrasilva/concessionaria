@@ -1,10 +1,8 @@
 package Servicos;
 
 import Conexao.Conexao;
-import Model.Cliente;
 import Model.Funcionario;
 import Model.Imagem;
-import Model.Veiculo;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

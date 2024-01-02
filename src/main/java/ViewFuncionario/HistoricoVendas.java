@@ -2,8 +2,6 @@ package ViewFuncionario;
 
 public class HistoricoVendas extends javax.swing.JPanel {
 
-    
-    
     public HistoricoVendas() {
         initComponents();
     }
