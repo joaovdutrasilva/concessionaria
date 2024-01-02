@@ -3,6 +3,7 @@ package Servicos;
 import Conexao.Conexao;
 import Model.Cliente;
 import Model.Funcionario;
+import Model.Imagem;
 import Model.Veiculo;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -67,7 +68,7 @@ public class ServicoFuncionario {
             return false;
         }
     }
-    
+
     public ArrayList<Funcionario> mostraFuncionarios() {
         try {
             ArrayList<Funcionario> retorno = new ArrayList<>();
@@ -93,6 +94,53 @@ public class ServicoFuncionario {
         }
     }
 
+    public void cadastrarImagem(Imagem imagemByte, String endereco, String email) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String slq = "UPDATE interdisciplinarjbt.funcionario SET imagem = '" + imagemByte + "' WHERE email = '" + email + "'";
+
+            PreparedStatement trans = c.prepareStatement(slq);
+            trans.executeQuery();
+
+        } catch (SQLException ex) {
+            System.err.println("Erro ao cadastrar imagem: ");
+            ex.printStackTrace();
+        }
+    }
+    
+    public Imagem consultarImagem(String email) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String slq = "SELECT imagem FROM interdisciplinarjbt.funcionario WHERE email = '" + email + "'";
+
+            PreparedStatement trans = c.prepareStatement(slq);
+
+            ResultSet resultado = trans.executeQuery();
+            resultado.next();
+
+            Imagem imagem = new Imagem(resultado.getBytes("imagem"));
+            return imagem;
+
+        } catch (SQLException ex) {
+            System.err.println("Erro ao consultar imagem: " + ex);
+            return null;
+        }
+    }
+
+    public void deletaImagem(String email) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String slq = "UPDATE interdisciplinarjbt.funcionario SET imagem = null WHERE email = '" + email + "'";
+
+            PreparedStatement trans = c.prepareStatement(slq);
+            trans.executeQuery();
+
+        } catch (SQLException ex) {
+            System.err.println("Erro ao deletar imagem: ");
+            ex.printStackTrace();
+        }
+    }
+
     public Funcionario buscaFuncionario(String email) {
 
         try {
@@ -111,7 +159,8 @@ public class ServicoFuncionario {
                     resultado.getDouble("salario"),
                     resultado.getString("email"),
                     resultado.getString("endereco"),
-                    resultado.getString("senha"));
+                    resultado.getString("senha"),
+                    resultado.getString("telefone"));
             return funcionario;
 
         } catch (SQLException ex) {

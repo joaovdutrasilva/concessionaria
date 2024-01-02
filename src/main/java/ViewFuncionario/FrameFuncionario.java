@@ -1,7 +1,8 @@
 
-package View;
+package ViewFuncionario;
 
 import Model.Funcionario;
+import ViewCliente.AdicionaVeiculo;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.util.Hashtable;
@@ -20,7 +21,8 @@ public class FrameFuncionario extends javax.swing.JFrame {
         initComponents();
         configuraPainel();
         trocaPainel("adiciona veiculo", new AdicionaVeiculo());
-        trocaPainel("visualiza funcionario", new VisualizaFuncionario());
+        trocaPainel("historico", new HistoricoVendas());
+        trocaPainel("perfil funcionario", new PerfilFuncionario());
         trocaPainel("opcoes funcionario", new OpcoesFuncionario());
     }
     
@@ -108,6 +110,12 @@ public class FrameFuncionario extends javax.swing.JFrame {
                 new FrameFuncionario().setVisible(true);
             }
         });
+    }
+    
+    public static void removePainel(String nome) {
+        if (historicoPainel.containsKey(nome)) {
+            historicoPainel.remove(nome);
+        }
     }
     
     public static void trocaPainel(String nome, JPanel novoPainel) {

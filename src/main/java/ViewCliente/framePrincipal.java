@@ -1,5 +1,6 @@
-package View;
+package ViewCliente;
 
+import ViewFuncionario.TelaFuncionario;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.util.Hashtable;

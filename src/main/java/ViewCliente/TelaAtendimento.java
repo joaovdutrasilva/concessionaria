@@ -1,4 +1,4 @@
-package View;
+package ViewCliente;
 
 import Model.Cliente;
 import Model.Funcionario;

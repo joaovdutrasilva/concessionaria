@@ -1,4 +1,4 @@
-package View;
+package ViewCliente;
 
 import Model.Cliente;
 import Model.Veiculo;
@@ -6,8 +6,6 @@ import java.text.ParseException;
 import java.util.Date;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.ButtonGroup;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -190,6 +188,11 @@ public class FormasPagamento extends javax.swing.JPanel {
         veiculoTxt.setBackground(new java.awt.Color(153, 153, 153));
         veiculoTxt.setForeground(new java.awt.Color(204, 204, 204));
         veiculoTxt.setEnabled(false);
+        veiculoTxt.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                veiculoTxtActionPerformed(evt);
+            }
+        });
 
         cpfCompTxt.setBackground(new java.awt.Color(153, 153, 153));
         cpfCompTxt.setForeground(new java.awt.Color(204, 204, 204));
@@ -404,6 +407,10 @@ public class FormasPagamento extends javax.swing.JPanel {
     private void dataValidadeTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dataValidadeTxtActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_dataValidadeTxtActionPerformed
+
+    private void veiculoTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_veiculoTxtActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_veiculoTxtActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AgenciaLbl;

@@ -9,8 +9,9 @@ public class Funcionario {
     private String email;
     private String endereco;
     private String senha;
+    private String telefone;
 
-    public Funcionario(String nome, String cpf, String cargo, Double salario, String email, String endereco, String senha) {
+    public Funcionario(String nome, String cpf, String cargo, Double salario, String email, String endereco, String senha, String telefone) {
         this.nome = nome;
         this.cpf = cpf;
         this.cargo = cargo;
@@ -18,6 +19,7 @@ public class Funcionario {
         this.email = email;
         this.endereco = endereco;
         this.senha = senha;
+        this.telefone = telefone;
     }
 
     public Funcionario() {
@@ -75,6 +77,15 @@ public class Funcionario {
     public void setSalario(Double salario) {
         this.salario = salario;
     }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+    
 
     @Override
     public String toString() {

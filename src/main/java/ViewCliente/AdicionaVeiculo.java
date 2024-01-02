@@ -1,5 +1,6 @@
-package View;
+package ViewCliente;
 
+import ViewFuncionario.FrameFuncionario;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.File;

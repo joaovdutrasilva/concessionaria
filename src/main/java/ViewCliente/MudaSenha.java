@@ -1,4 +1,4 @@
-package View;
+package ViewCliente;
 
 import Servicos.ServicoCliente;
 import javax.swing.JFrame;
