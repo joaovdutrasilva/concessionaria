@@ -1,13 +1,13 @@
 package ViewFuncionario;
 
-import java.awt.Image;
-import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import net.coobird.thumbnailator.Thumbnails;
 
 public class AdicionaVeiculo extends javax.swing.JPanel {
 
@@ -83,6 +83,7 @@ public class AdicionaVeiculo extends javax.swing.JPanel {
         jButton2.setBackground(new java.awt.Color(0, 0, 0));
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("FINALIZAR");
+        jButton2.setEnabled(false);
 
         jButton3.setBackground(new java.awt.Color(0, 0, 0));
         jButton3.setForeground(new java.awt.Color(255, 255, 255));
@@ -196,13 +197,16 @@ public class AdicionaVeiculo extends javax.swing.JPanel {
         int operacao = escolheImagem.showSaveDialog(escolheImagem);
 
         if (operacao == JFileChooser.APPROVE_OPTION) {
-            File imagem = escolheImagem.getSelectedFile();
+            Path origem = Paths.get(escolheImagem.getSelectedFile().getPath());
+            Path destino = Paths.get("src\\main\\resources\\" + modeloTxt.getText() + ".png");
             try {
-                BufferedImage img = ImageIO.read(imagem);
-                ImageIcon imagemConvertida = new ImageIcon(img.getScaledInstance(500, 500, Image.SCALE_SMOOTH));
-
+                // Copiando o arquivo
+                Files.copy(origem, destino, StandardCopyOption.REPLACE_EXISTING);
+                Thumbnails.of("src\\main\\resources\\" + modeloTxt.getText() + ".png")
+                        .size(500, 500)
+                        .toFile("src\\main\\resources\\" + modeloTxt.getText() + ".png");
             } catch (IOException ex) {
-
+                System.err.println("Erro ao copiar o arquivo: " + ex.getMessage());
             }
         }
     }//GEN-LAST:event_jButton1ActionPerformed
