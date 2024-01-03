@@ -39,7 +39,7 @@ public class FormasPagamento extends javax.swing.JPanel {
         cpfCompTxt.setText(cliente.getCpf());
     }
 
-    public void preencheDadosVeiculo(Veiculo veiculo) {
+    private void preencheDadosVeiculo(Veiculo veiculo) {
         veiculoTxt.setText(veiculo.getModelo());
         valorTxt.setText(veiculo.getPreco() + "");
     }
@@ -114,11 +114,6 @@ public class FormasPagamento extends javax.swing.JPanel {
 
         nomePortTxt.setBackground(new java.awt.Color(255, 255, 255));
         nomePortTxt.setForeground(new java.awt.Color(0, 0, 0));
-        nomePortTxt.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                nomePortTxtActionPerformed(evt);
-            }
-        });
 
         numeroTxt.setBackground(new java.awt.Color(255, 255, 255));
         numeroTxt.setForeground(new java.awt.Color(0, 0, 0));
@@ -133,11 +128,6 @@ public class FormasPagamento extends javax.swing.JPanel {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        dataValidadeTxt.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                dataValidadeTxtActionPerformed(evt);
-            }
-        });
 
         NomeLbl.setBackground(new java.awt.Color(0, 0, 0));
         NomeLbl.setText("Nome");
@@ -187,20 +177,10 @@ public class FormasPagamento extends javax.swing.JPanel {
         compradorTxt.setBackground(new java.awt.Color(153, 153, 153));
         compradorTxt.setForeground(new java.awt.Color(204, 204, 204));
         compradorTxt.setEnabled(false);
-        compradorTxt.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                compradorTxtActionPerformed(evt);
-            }
-        });
 
         veiculoTxt.setBackground(new java.awt.Color(153, 153, 153));
         veiculoTxt.setForeground(new java.awt.Color(204, 204, 204));
         veiculoTxt.setEnabled(false);
-        veiculoTxt.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                veiculoTxtActionPerformed(evt);
-            }
-        });
 
         cpfCompTxt.setBackground(new java.awt.Color(153, 153, 153));
         cpfCompTxt.setForeground(new java.awt.Color(204, 204, 204));
@@ -361,19 +341,8 @@ public class FormasPagamento extends javax.swing.JPanel {
     }//GEN-LAST:event_pixBtnActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        framePrincipal frame = new framePrincipal();
-        frame.setVisible(true);
-        JFrame frameParent = (JFrame) SwingUtilities.getWindowAncestor(this);
-        frameParent.dispose();
+        TelaAtendimento.trocaPainel("compra", null);
     }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void nomePortTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nomePortTxtActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_nomePortTxtActionPerformed
-
-    private void compradorTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_compradorTxtActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_compradorTxtActionPerformed
 
     private void confirmarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmarBtnActionPerformed
 
@@ -445,14 +414,6 @@ public class FormasPagamento extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Informações do pagamento incompleto!");
         }
     }//GEN-LAST:event_confirmarBtnActionPerformed
-
-    private void dataValidadeTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dataValidadeTxtActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_dataValidadeTxtActionPerformed
-
-    private void veiculoTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_veiculoTxtActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_veiculoTxtActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AgenciaLbl;
