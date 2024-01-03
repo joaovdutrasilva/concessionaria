@@ -120,12 +120,16 @@ public class OpcoesFuncionario extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        FrameFuncionario.trocaPainel("historico", null);
+        HistoricoVendas historico = new HistoricoVendas();
+        
+        FrameFuncionario.removePainel("historico");
+        FrameFuncionario.trocaPainel("historico", historico);
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         PerfilFuncionario perfil = new PerfilFuncionario();
         perfil.preencheDados(funcionario);
+        perfil.mostraImagem();
         FrameFuncionario.removePainel("perfil funcionario");
         FrameFuncionario.trocaPainel("perfil funcionario", perfil);
     }//GEN-LAST:event_jButton4ActionPerformed

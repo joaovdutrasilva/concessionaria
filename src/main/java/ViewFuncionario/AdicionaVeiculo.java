@@ -225,7 +225,7 @@ public class AdicionaVeiculo extends javax.swing.JPanel {
         if (marcaTxt.getText() != null && modeloTxt.getText() != null && anoTxt.getText() != null
                 && corTxt.getText() != null && precoTxt.getText() != null && placaTxt.getText() != null) {
             Veiculo dados = new Veiculo(marcaTxt.getText(), modeloTxt.getText(), Integer.parseInt(anoTxt.getText()),
-                    corTxt.getText(), Double.parseDouble(precoTxt.getText()), placaTxt.getText());
+                    corTxt.getText(), Double.valueOf(precoTxt.getText()), placaTxt.getText());
             ServicoVeiculos sv = new ServicoVeiculos();
             sv.gravarVeiculo(dados);
         } else {

@@ -1,7 +1,9 @@
 package ViewCliente;
 
 import Model.Cliente;
+import Model.Pagamento;
 import Model.Veiculo;
+import Servicos.ServicoVenda;
 import java.text.ParseException;
 import java.util.Date;
 import java.text.SimpleDateFormat;
@@ -380,8 +382,20 @@ public class FormasPagamento extends javax.swing.JPanel {
         int quantNum = num.length();
 
         if (pixBtn.isSelected()) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(new Date());
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+            
+            String dataFormatada = sdf.format(cal.getTime());
+            String nomeVeiculo = veiculo.getMarca() + " " +  veiculo.getModelo() + " " +
+                    veiculo.getAnoabricacao() + " " + veiculo.getCor();
+            Pagamento dadosVenda = new Pagamento(dataFormatada, Double.valueOf(valorTxt.getText()),
+                    "cartão", nomeVeiculo, cpfCompTxt.getText());
+            ServicoVenda sv = new ServicoVenda();
+            sv.gravarVenda(dadosVenda);
+
             JOptionPane.showMessageDialog(this, "Compra bem sucedida! Favor enviar o comprovante pelo nosso E-mail");
-        } else if(!nomePortTxt.getText().isEmpty() && !agenciaTxt.getText().isEmpty() && !numeroTxt.getText().isEmpty() && !dataValidadeTxt.getText().isEmpty()){
+        } else if (!nomePortTxt.getText().isEmpty() && !agenciaTxt.getText().isEmpty() && !numeroTxt.getText().isEmpty() && !dataValidadeTxt.getText().isEmpty()) {
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
             try {
@@ -399,6 +413,14 @@ public class FormasPagamento extends javax.swing.JPanel {
                 if (ano >= anoAtual && mes >= mesAtual && dia >= diaAtual) {
                     //nao esta vencido
                     if (quantAgencia == 3 && (quantNum == 13 || quantNum == 16)) {
+                        
+                        cal.setTime(new Date());
+                        String dataFormatada = sdf.format(cal.getTime());
+                        Pagamento dadosVenda = new Pagamento(dataFormatada, Double.valueOf(valorTxt.getText()),
+                                "cartão", veiculoTxt.getText(), cpfCompTxt.getText());
+                        ServicoVenda sv = new ServicoVenda();
+                        sv.gravarVenda(dadosVenda);
+
                         JOptionPane.showMessageDialog(this, "Compra bem sucedida!");
                     } else {
                         System.err.println("erro nas informações");

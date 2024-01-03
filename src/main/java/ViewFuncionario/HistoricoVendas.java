@@ -1,9 +1,15 @@
 package ViewFuncionario;
 
+import Model.Pagamento;
+import Servicos.ServicoVenda;
+import java.util.ArrayList;
+import javax.swing.DefaultListModel;
+
 public class HistoricoVendas extends javax.swing.JPanel {
 
     public HistoricoVendas() {
         initComponents();
+        mostrarVendas();
     }
 
     @SuppressWarnings("unchecked")
@@ -12,15 +18,16 @@ public class HistoricoVendas extends javax.swing.JPanel {
 
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jList1 = new javax.swing.JList<>();
+        listaVendas = new javax.swing.JList<>();
         jButton1 = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Fusca tf.png"))); // NOI18N
 
-        jList1.setBackground(new java.awt.Color(51, 51, 51));
-        jScrollPane1.setViewportView(jList1);
+        listaVendas.setBackground(new java.awt.Color(51, 51, 51));
+        listaVendas.setForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane1.setViewportView(listaVendas);
 
         jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
@@ -59,16 +66,25 @@ public class HistoricoVendas extends javax.swing.JPanel {
                         .addContainerGap())))
         );
     }// </editor-fold>//GEN-END:initComponents
-
+    
+    private void mostrarVendas() {
+        ServicoVenda sv = new ServicoVenda();
+        ArrayList<Pagamento> vendas = sv.mostraVendas();
+        DefaultListModel<Pagamento> modeloLista = new DefaultListModel();
+        listaVendas.setModel(modeloLista);
+        for (int i = 0; i < vendas.size(); i++) {
+            modeloLista.addElement(vendas.get(i));
+        }
+    }
+    
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         FrameFuncionario.trocaPainel("opcoes funcionario", null);
     }//GEN-LAST:event_jButton1ActionPerformed
 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JList<String> jList1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JList<Pagamento> listaVendas;
     // End of variables declaration//GEN-END:variables
 }

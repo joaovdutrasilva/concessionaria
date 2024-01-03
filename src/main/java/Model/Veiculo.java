@@ -74,6 +74,4 @@ public class Veiculo {
     public String toString() {
         return marca + " " + modelo + " | Ano: " + anoabricacao + " | Cor: " + cor;
     }
-    
-    
 }
