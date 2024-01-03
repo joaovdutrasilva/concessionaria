@@ -200,6 +200,8 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         int op = JOptionPane.showConfirmDialog(this, "Você deseja prosseguir com a compra?");
 
         if (op == JOptionPane.YES_OPTION) {
+            FormasPagamento dados = new FormasPagamento(cliente, veiculoAtual);
+            dados.preencheDadosVeiculo(veiculoAtual);
             FormasPagamento pagamento = new FormasPagamento(cliente, veiculoAtual);
             TelaAtendimento.trocaPainel("pagamento", pagamento);
         }

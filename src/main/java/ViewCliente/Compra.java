@@ -43,6 +43,8 @@ public class Compra extends javax.swing.JPanel {
         mercedesCheck = new javax.swing.JCheckBox();
         fordCheck = new javax.swing.JCheckBox();
         chevroletCheck = new javax.swing.JCheckBox();
+        ferrariCheck = new javax.swing.JCheckBox();
+        dodgeCheck = new javax.swing.JCheckBox();
         jScrollPane1 = new javax.swing.JScrollPane();
         listaCarros = new javax.swing.JList<>();
 
@@ -188,6 +190,24 @@ public class Compra extends javax.swing.JPanel {
             }
         });
 
+        ferrariCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        ferrariCheck.setForeground(new java.awt.Color(255, 255, 255));
+        ferrariCheck.setText("Ferrari");
+        ferrariCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ferrariCheckActionPerformed(evt);
+            }
+        });
+
+        dodgeCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        dodgeCheck.setForeground(new java.awt.Color(255, 255, 255));
+        dodgeCheck.setText("Dodge");
+        dodgeCheck.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dodgeCheckActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -222,7 +242,10 @@ public class Compra extends javax.swing.JPanel {
                             .addComponent(procurarBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(chevroletCheck)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(chevroletCheck)
+                            .addComponent(ferrariCheck)
+                            .addComponent(dodgeCheck))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -264,7 +287,11 @@ public class Compra extends javax.swing.JPanel {
                         .addComponent(fordCheck)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(chevroletCheck)
-                .addContainerGap(234, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ferrariCheck)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(dodgeCheck)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         listaCarros.setBackground(new java.awt.Color(51, 51, 51));
@@ -297,7 +324,7 @@ public class Compra extends javax.swing.JPanel {
                 .addComponent(pesquisarTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(38, 38, 38)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 479, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(51, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -428,6 +455,22 @@ public class Compra extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_chevroletCheckActionPerformed
 
+    private void ferrariCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ferrariCheckActionPerformed
+        if (ferrariCheck.isSelected()) {
+            filtroCarros.add("Ferrari");
+        } else {
+            filtroCarros.remove("Ferrari");
+        }
+    }//GEN-LAST:event_ferrariCheckActionPerformed
+
+    private void dodgeCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dodgeCheckActionPerformed
+        if (dodgeCheck.isSelected()) {
+            filtroCarros.add("Dodge");
+        } else {
+            filtroCarros.remove("Dodge");
+        }
+    }//GEN-LAST:event_dodgeCheckActionPerformed
+
     private void anuciarCarros() {
         ServicoVeiculos servico = new ServicoVeiculos();
         ArrayList<Veiculo> veiculos = servico.mostraVeiculos();
@@ -444,6 +487,8 @@ public class Compra extends javax.swing.JPanel {
     private javax.swing.JTextField anoMinimoTxt;
     private javax.swing.JCheckBox bmwCheck;
     private javax.swing.JCheckBox chevroletCheck;
+    private javax.swing.JCheckBox dodgeCheck;
+    private javax.swing.JCheckBox ferrariCheck;
     private javax.swing.JCheckBox fordCheck;
     private javax.swing.JCheckBox hondaCheck;
     private javax.swing.JLabel jLabel1;

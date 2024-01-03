@@ -34,7 +34,7 @@ public class FormasPagamento extends javax.swing.JPanel {
         cpfCompTxt.setText(cliente.getCpf());
     }
 
-    private void preencheDadosVeiculo(Veiculo veiculo) {
+    public void preencheDadosVeiculo(Veiculo veiculo) {
         veiculoTxt.setText(veiculo.getModelo());
         valorTxt.setText(veiculo.getPreco() + "");
     }
@@ -352,6 +352,7 @@ public class FormasPagamento extends javax.swing.JPanel {
     }//GEN-LAST:event_pixBtnActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        
         TelaAtendimento.trocaPainel("compra", null);
     }//GEN-LAST:event_jButton1ActionPerformed
 

@@ -17,7 +17,7 @@ public class HistoricoVendas extends javax.swing.JPanel {
 
         setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Kombi.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Fusca tf.png"))); // NOI18N
 
         jList1.setBackground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jList1);
@@ -51,7 +51,7 @@ public class HistoricoVendas extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jButton1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 76, Short.MAX_VALUE)
                         .addComponent(jLabel1)
                         .addGap(41, 41, 41))
                     .addGroup(layout.createSequentialGroup()
