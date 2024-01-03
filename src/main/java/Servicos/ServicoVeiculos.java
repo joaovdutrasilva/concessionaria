@@ -8,6 +8,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Vector;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ServicoVeiculos {
 
@@ -18,7 +20,7 @@ public class ServicoVeiculos {
             String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE "
                     + "anofabricacao >= " + anoMin + " AND anofabricacao <= " + anoMax;
             if (!filtro.isEmpty()) {
-                sql+=" AND (marca ='";
+                sql += " AND (marca ='";
                 for (int i = 0; i < filtro.size(); i++) {
                     if (filtro.size() - 1 != i) {
                         sql += filtro.get(i) + "' OR marca='";
@@ -97,7 +99,7 @@ public class ServicoVeiculos {
             return null;
         }
     }
-    
+
     public void gravarVeiculo(Veiculo dados) {
         try {
             Connection c = Conexao.obeterConexao();
@@ -111,6 +113,18 @@ public class ServicoVeiculos {
             insercao.setDouble(5, dados.getPreco());
             insercao.setString(6, dados.getPlaca());
             insercao.executeQuery();
+            c.close();
+        } catch (SQLException ex) {
+            System.out.println("Erro: " + ex.getMessage());
+        }
+    }
+
+    public void deletarVeiculo(String placa) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "DELETE FROM interdisciplinarjbt.veiculo WHERE placa = '" + placa + "'";
+            PreparedStatement trans = c.prepareStatement(sql);
+            trans.executeQuery();
             c.close();
         } catch (SQLException ex) {
             System.out.println("Erro: " + ex.getMessage());
