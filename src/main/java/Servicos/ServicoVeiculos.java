@@ -97,4 +97,23 @@ public class ServicoVeiculos {
             return null;
         }
     }
+    
+    public void gravarVeiculo(Veiculo dados) {
+        try {
+            Connection c = Conexao.obeterConexao();
+            String sql = "INSERT INTO interdisciplinarjbt.veiculo(marca, modelo, anofabricacao, cor, preco, placa)"
+                    + " VALUES (?, ?, ?, ?, ?, ?);";
+            PreparedStatement insercao = c.prepareStatement(sql);
+            insercao.setString(1, dados.getMarca());
+            insercao.setString(2, dados.getModelo());
+            insercao.setInt(3, dados.getAnoabricacao());
+            insercao.setString(4, dados.getCor());
+            insercao.setDouble(5, dados.getPreco());
+            insercao.setString(6, dados.getPlaca());
+            insercao.executeQuery();
+            c.close();
+        } catch (SQLException ex) {
+            System.out.println("Erro: " + ex.getMessage());
+        }
+    }
 }
