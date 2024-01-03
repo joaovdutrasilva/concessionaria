@@ -30,6 +30,7 @@ public class TelaInicial extends javax.swing.JPanel {
         jLabel5 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
+        setForeground(new java.awt.Color(0, 0, 0));
 
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
 
@@ -45,6 +46,8 @@ public class TelaInicial extends javax.swing.JPanel {
             }
         });
 
+        entrarBtn.setBackground(new java.awt.Color(255, 255, 255));
+        entrarBtn.setForeground(new java.awt.Color(0, 0, 0));
         entrarBtn.setText("ENTRAR");
         entrarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

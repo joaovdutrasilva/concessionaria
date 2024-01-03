@@ -1,6 +1,19 @@
 package ViewFuncionario;
 
 import Model.Funcionario;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import javax.imageio.ImageIO;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 public class PerfilFuncionario extends javax.swing.JPanel {
 
@@ -17,6 +30,15 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         emailTxt.setText(funcionario.getEmail());
         enderecoTxt.setText(funcionario.getEndereco());
         telefoneTxt.setText(funcionario.getTelefone());
+    }
+    
+    public void mostraImagem() {
+        try {
+            BufferedImage img = ImageIO.read(new File("src\\main\\imagens-perfil\\" + cpfTxt.getText() + ".png"));
+            Icon imagem = new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH));
+            perfilImagem.setIcon(imagem);
+        } catch (IOException ex) {
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -92,9 +114,14 @@ public class PerfilFuncionario extends javax.swing.JPanel {
         nomeLabel.setForeground(new java.awt.Color(0, 0, 0));
         nomeLabel.setText("NOME:");
 
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Gol G2.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Nsx.png"))); // NOI18N
 
         perfilImagem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perfil.png"))); // NOI18N
+        perfilImagem.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                perfilImagemMouseClicked(evt);
+            }
+        });
 
         jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
@@ -121,7 +148,7 @@ public class PerfilFuncionario extends javax.swing.JPanel {
                         .addGap(168, 168, 168))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 445, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 481, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -194,7 +221,7 @@ public class PerfilFuncionario extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jLabel1)
-                        .addGap(53, 53, 53)
+                        .addGap(18, 18, 18)
                         .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -206,6 +233,28 @@ public class PerfilFuncionario extends javax.swing.JPanel {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         FrameFuncionario.trocaPainel("opcoes funcionario", null);
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void perfilImagemMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_perfilImagemMouseClicked
+        JFileChooser janela = new JFileChooser();
+        //LIMITAR A ALGUNS DIRETÓRIOS PNJ JPEG JPG
+        janela.setFileFilter(new FileNameExtensionFilter("Tipos de Imagem", "PNG", "png", "JPG", "jpg", "JPEG", "jpeg"));
+
+        int operacao = janela.showSaveDialog(janela);
+
+        if (operacao == JFileChooser.APPROVE_OPTION) {
+            Path origem = Paths.get(janela.getSelectedFile().getPath());
+            Path destino = Paths.get("src\\main\\imagens-perfil\\" + cpfTxt.getText() + ".png");
+
+            try {
+                // Copiando o arquivo
+                Files.copy(origem, destino, StandardCopyOption.REPLACE_EXISTING);
+
+                mostraImagem();
+            } catch (IOException e) {
+                System.err.println("Erro ao copiar o arquivo: " + e.getMessage());
+            }
+        }
+    }//GEN-LAST:event_perfilImagemMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField cargoTxt;

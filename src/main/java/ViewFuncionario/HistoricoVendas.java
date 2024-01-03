@@ -22,8 +22,8 @@ public class HistoricoVendas extends javax.swing.JPanel {
         jList1.setBackground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jList1);
 
-        jButton1.setBackground(new java.awt.Color(51, 51, 51));
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setBackground(new java.awt.Color(255, 255, 255));
+        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("VOLTAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

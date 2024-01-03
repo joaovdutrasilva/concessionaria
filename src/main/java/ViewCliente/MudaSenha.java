@@ -48,7 +48,9 @@ public class MudaSenha extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("confirmar senha:");
 
+        confirmabtn.setBackground(new java.awt.Color(255, 255, 255));
         confirmabtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        confirmabtn.setForeground(new java.awt.Color(0, 0, 0));
         confirmabtn.setText("CONFIRMAR");
         confirmabtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -60,7 +62,9 @@ public class MudaSenha extends javax.swing.JPanel {
 
         confirmaSenhatxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
+        voltarBtn.setBackground(new java.awt.Color(255, 255, 255));
         voltarBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        voltarBtn.setForeground(new java.awt.Color(0, 0, 0));
         voltarBtn.setText("VOLTAR");
         voltarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

@@ -52,6 +52,8 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
 
         veiculoLabel.setForeground(new java.awt.Color(0, 0, 0));
 
+        voltarBtn.setBackground(new java.awt.Color(255, 255, 255));
+        voltarBtn.setForeground(new java.awt.Color(0, 0, 0));
         voltarBtn.setText("VOLTAR");
         voltarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -73,7 +75,9 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
         precoLabel.setForeground(new java.awt.Color(255, 255, 255));
         precoLabel.setText("jLabel3");
 
+        jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("COMPRAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

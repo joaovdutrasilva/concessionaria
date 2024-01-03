@@ -58,11 +58,6 @@ public class Compra extends javax.swing.JPanel {
                 pesquisarTxtMouseClicked(evt);
             }
         });
-        pesquisarTxt.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                pesquisarTxtActionPerformed(evt);
-            }
-        });
         pesquisarTxt.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 pesquisarTxtKeyReleased(evt);
@@ -72,12 +67,22 @@ public class Compra extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
 
         anoMinimoTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        anoMinimoTxt.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                anoMinimoTxtMouseClicked(evt);
+            }
+        });
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Até:");
 
         anoMaximoTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        anoMaximoTxt.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                anoMaximoTxtMouseClicked(evt);
+            }
+        });
 
         volksCheck.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         volksCheck.setForeground(new java.awt.Color(255, 255, 255));
@@ -145,8 +150,9 @@ public class Compra extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("De:");
 
-        procurarBtn.setBackground(new java.awt.Color(204, 204, 204));
+        procurarBtn.setBackground(new java.awt.Color(255, 255, 255));
         procurarBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        procurarBtn.setForeground(new java.awt.Color(0, 0, 0));
         procurarBtn.setText("Procurar");
         procurarBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -333,16 +339,14 @@ public class Compra extends javax.swing.JPanel {
         pesquisarTxt.setForeground(Color.BLACK);
     }//GEN-LAST:event_pesquisarTxtMouseClicked
 
-    private void pesquisarTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarTxtActionPerformed
-        pesquisarTxt.setText("");
-    }//GEN-LAST:event_pesquisarTxtActionPerformed
-
     private void AudiCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AudiCheckActionPerformed
         if (AudiCheck.isSelected()) {
             filtroCarros.add("Audi");
         } else {
             filtroCarros.remove("Audi");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_AudiCheckActionPerformed
 
     private void procurarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_procurarBtnActionPerformed
@@ -363,6 +367,10 @@ public class Compra extends javax.swing.JPanel {
                 listaVeiculos.addElement(veiculos.get(i));
             }
         }
+        anoMaximoTxt.setText("");
+        anoMinimoTxt.setText("");
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_procurarBtnActionPerformed
 
     private void volksCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_volksCheckActionPerformed
@@ -371,6 +379,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Volkswagem");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_volksCheckActionPerformed
 
     private void bmwCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bmwCheckActionPerformed
@@ -379,6 +389,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("BMW");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_bmwCheckActionPerformed
 
     private void mitsubishiCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mitsubishiCheckActionPerformed
@@ -387,6 +399,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Mitsubishi");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_mitsubishiCheckActionPerformed
 
     private void hondaCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hondaCheckActionPerformed
@@ -395,6 +409,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Honda");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_hondaCheckActionPerformed
 
     private void toyotaCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_toyotaCheckActionPerformed
@@ -403,6 +419,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Toyota");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_toyotaCheckActionPerformed
 
     private void pesquisarTxtKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_pesquisarTxtKeyReleased
@@ -423,12 +441,16 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Nissan");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_nissanCheckActionPerformed
 
     private void selecionaVeiculo(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_selecionaVeiculo
         VisualizarVeiculo telaVeiculo = new VisualizarVeiculo(cliente, listaCarros.getSelectedValue());
         TelaAtendimento.removePainel("visualizar");
         TelaAtendimento.trocaPainel("visualizar", telaVeiculo);
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_selecionaVeiculo
 
     private void mercedesCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mercedesCheckActionPerformed
@@ -437,6 +459,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Mercedes-Benz");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_mercedesCheckActionPerformed
 
     private void fordCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fordCheckActionPerformed
@@ -445,6 +469,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Ford");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_fordCheckActionPerformed
 
     private void chevroletCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chevroletCheckActionPerformed
@@ -453,6 +479,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Chevrolet");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_chevroletCheckActionPerformed
 
     private void ferrariCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ferrariCheckActionPerformed
@@ -461,6 +489,8 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Ferrari");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_ferrariCheckActionPerformed
 
     private void dodgeCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dodgeCheckActionPerformed
@@ -469,7 +499,19 @@ public class Compra extends javax.swing.JPanel {
         } else {
             filtroCarros.remove("Dodge");
         }
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
     }//GEN-LAST:event_dodgeCheckActionPerformed
+
+    private void anoMinimoTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_anoMinimoTxtMouseClicked
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
+    }//GEN-LAST:event_anoMinimoTxtMouseClicked
+
+    private void anoMaximoTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_anoMaximoTxtMouseClicked
+        pesquisarTxt.setText("Pesquisar");
+        pesquisarTxt.setForeground(Color.GRAY);
+    }//GEN-LAST:event_anoMaximoTxtMouseClicked
 
     private void anuciarCarros() {
         ServicoVeiculos servico = new ServicoVeiculos();
