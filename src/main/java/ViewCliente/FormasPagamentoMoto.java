@@ -39,7 +39,7 @@ public class FormasPagamentoMoto extends javax.swing.JPanel {
     }
 
     private void preencheDadosMoto(Motocicleta moto) {
-        veiculoTxt.setText(moto.getModelo());
+        veiculoTxt.setText(moto.getMarca() + " " + moto.getModelo());
         valorTxt.setText(moto.getPreco() + "");
     }
 
