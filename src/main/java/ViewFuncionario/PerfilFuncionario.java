@@ -110,7 +110,7 @@ public class PerfilFuncionario extends javax.swing.JPanel {
 
         telefoneTxt.setEnabled(false);
 
-        nomeLabel.setFont(new java.awt.Font("Microsoft YaHei UI Light", 0, 14)); // NOI18N
+        nomeLabel.setFont(new java.awt.Font("Microsoft YaHei UI Light", 0, 18)); // NOI18N
         nomeLabel.setForeground(new java.awt.Color(0, 0, 0));
         nomeLabel.setText("NOME:");
 
