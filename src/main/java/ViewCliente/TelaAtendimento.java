@@ -25,6 +25,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
+        trocaPainel("compra moto", new CompraMotocicletas(this.cliente));
         trocaPainel("compra", new Compra(this.cliente));
     }
 
@@ -170,7 +171,7 @@ public class TelaAtendimento extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
-        trocaPainel("compra", null);
+        trocaPainel("compra moto", null);
     }//GEN-LAST:event_jMenuItem3ActionPerformed
 
     private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed

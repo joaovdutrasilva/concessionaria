@@ -161,8 +161,8 @@ public class VisualizarVeiculo extends javax.swing.JPanel {
                 .addGap(36, 36, 36)
                 .addComponent(precoLabel)
                 .addGap(40, 40, 40)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(212, Short.MAX_VALUE))
+                .addComponent(jButton1)
+                .addContainerGap(237, Short.MAX_VALUE))
         );
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/titulo.png"))); // NOI18N

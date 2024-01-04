@@ -12,9 +12,7 @@ import java.util.Calendar;
 import javax.swing.ButtonGroup;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 
 public class FormasPagamento extends javax.swing.JPanel {
 
