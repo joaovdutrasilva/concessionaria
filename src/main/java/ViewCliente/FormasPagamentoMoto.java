@@ -3,6 +3,7 @@ package ViewCliente;
 import Model.Cliente;
 import Model.Motocicleta;
 import Model.Pagamento;
+import Servicos.ServicoMotocicletas;
 import Servicos.ServicoVeiculos;
 import Servicos.ServicoVenda;
 import java.text.ParseException;
@@ -358,7 +359,7 @@ public class FormasPagamentoMoto extends javax.swing.JPanel {
                     + moto.getAnoabricacao() + " " + moto.getCor();
 
             Pagamento dadosVenda = new Pagamento(dataFormatada, Double.valueOf(valorTxt.getText()),
-                    "cartão", nomeVeiculo, cpfCompTxt.getText());
+                    "pix", nomeVeiculo, cpfCompTxt.getText());
             ServicoVenda sVenda = new ServicoVenda();
             sVenda.gravarVenda(dadosVenda);
             ServicoVeiculos sv = new ServicoVeiculos();
@@ -393,8 +394,8 @@ public class FormasPagamentoMoto extends javax.swing.JPanel {
 
                         ServicoVenda sVenda = new ServicoVenda();
                         sVenda.gravarVenda(dadosVenda);
-                        ServicoVeiculos sv = new ServicoVeiculos();
-
+                        ServicoMotocicletas servico = new ServicoMotocicletas();
+                        servico.deletarMotocicleta(moto.getModelo());
                         JOptionPane.showMessageDialog(this, "Compra bem sucedida!");
                     } else {
                         System.err.println("erro nas informações");

@@ -358,7 +358,7 @@ public class FormasPagamento extends javax.swing.JPanel {
                     + veiculo.getAnoabricacao() + " " + veiculo.getCor() + " | Placa: " + veiculo.getPlaca();
 
             Pagamento dadosVenda = new Pagamento(dataFormatada, Double.valueOf(valorTxt.getText()),
-                    "cartão", nomeVeiculo, cpfCompTxt.getText());
+                    "pix", nomeVeiculo, cpfCompTxt.getText());
             ServicoVenda sVenda = new ServicoVenda();
             sVenda.gravarVenda(dadosVenda);
             ServicoVeiculos sv = new ServicoVeiculos();

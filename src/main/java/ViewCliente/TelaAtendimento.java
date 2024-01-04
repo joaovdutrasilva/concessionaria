@@ -54,11 +54,6 @@ public class TelaAtendimento extends javax.swing.JFrame {
         jMenu2 = new javax.swing.JMenu();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenuItem1 = new javax.swing.JMenuItem();
-        jMenu1 = new javax.swing.JMenu();
-        jMenu3 = new javax.swing.JMenu();
-        jMenuItem4 = new javax.swing.JMenuItem();
-        jMenuItem5 = new javax.swing.JMenuItem();
-        jMenuItem6 = new javax.swing.JMenuItem();
         jMenu4 = new javax.swing.JMenu();
         jMenuItem3 = new javax.swing.JMenuItem();
         jMenuItem7 = new javax.swing.JMenuItem();
@@ -86,22 +81,6 @@ public class TelaAtendimento extends javax.swing.JFrame {
         jMenu2.add(jMenuItem1);
 
         jMenuBar1.add(jMenu2);
-
-        jMenu1.setText("Ajuda");
-        jMenuBar1.add(jMenu1);
-
-        jMenu3.setText("Serviços");
-
-        jMenuItem4.setText("Consórcio");
-        jMenu3.add(jMenuItem4);
-
-        jMenuItem5.setText("Financiamentos");
-        jMenu3.add(jMenuItem5);
-
-        jMenuItem6.setText("Seguros");
-        jMenu3.add(jMenuItem6);
-
-        jMenuBar1.add(jMenu3);
 
         jMenu4.setText("Compra");
 
@@ -207,17 +186,12 @@ public class TelaAtendimento extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
-    private javax.swing.JMenuItem jMenuItem5;
-    private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JMenuItem jMenuItem7;
     // End of variables declaration//GEN-END:variables
 }
