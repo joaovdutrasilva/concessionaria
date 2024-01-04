@@ -2,7 +2,7 @@ package ViewCliente;
 
 import Model.Cliente;
 import Model.Pagamento;
-import Model.Veiculo;
+import Model.Carro;
 import Servicos.ServicoVeiculos;
 import Servicos.ServicoVenda;
 import java.text.ParseException;
@@ -18,9 +18,9 @@ public class FormasPagamento extends javax.swing.JPanel {
 
     private ButtonGroup btnGroup;
     Cliente cliente;
-    Veiculo veiculo;
+    Carro veiculo;
 
-    public FormasPagamento(Cliente cliente, Veiculo veiculo) {
+    public FormasPagamento(Cliente cliente, Carro veiculo) {
         initComponents();
         btnGroup = new ButtonGroup();
         btnGroup.add(pixBtn);
@@ -37,8 +37,8 @@ public class FormasPagamento extends javax.swing.JPanel {
         cpfCompTxt.setText(cliente.getCpf());
     }
 
-    private void preencheDadosVeiculo(Veiculo veiculo) {
-        veiculoTxt.setText(veiculo.getModelo());
+    private void preencheDadosVeiculo(Carro veiculo) {
+        veiculoTxt.setText(veiculo.getMarca() + " " + veiculo.getModelo());
         valorTxt.setText(veiculo.getPreco() + "");
     }
 

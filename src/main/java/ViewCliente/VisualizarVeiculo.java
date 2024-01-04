@@ -1,7 +1,7 @@
 package ViewCliente;
 
 import Model.Cliente;
-import Model.Veiculo;
+import Model.Carro;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
@@ -9,9 +9,9 @@ import javax.swing.JOptionPane;
 public class VisualizarVeiculo extends javax.swing.JPanel {
 
     Cliente cliente;
-    Veiculo veiculoAtual;
+    Carro veiculoAtual;
 
-    public VisualizarVeiculo(Cliente cliente, Veiculo veiculoAtual) {
+    public VisualizarVeiculo(Cliente cliente, Carro veiculoAtual) {
         initComponents();
         this.cliente = cliente;
         this.veiculoAtual = veiculoAtual;

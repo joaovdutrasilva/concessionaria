@@ -224,9 +224,6 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="motoLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="x"/>
-      </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="jButton2">
       <Properties>

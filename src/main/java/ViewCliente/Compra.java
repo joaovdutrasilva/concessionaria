@@ -1,7 +1,7 @@
 package ViewCliente;
 
 import Model.Cliente;
-import Model.Veiculo;
+import Model.Carro;
 import Servicos.ServicoVeiculos;
 import java.awt.Color;
 import java.util.ArrayList;
@@ -360,8 +360,8 @@ public class Compra extends javax.swing.JPanel {
         if (filtroCarros.isEmpty() && anoMinimoTxt.getText().isEmpty() && anoMaximoTxt.getText().isEmpty()) {
             anuciarCarros();
         } else {
-            ArrayList<Veiculo> veiculos = servico.filtraVeiculo(filtroCarros, anoMinimoTxt.getText(), anoMaximoTxt.getText());
-            DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
+            ArrayList<Carro> veiculos = servico.filtraVeiculo(filtroCarros, anoMinimoTxt.getText(), anoMaximoTxt.getText());
+            DefaultListModel<Carro> listaVeiculos = new DefaultListModel();
             listaCarros.setModel(listaVeiculos);
             for (int i = 0; i < veiculos.size(); i++) {
                 listaVeiculos.addElement(veiculos.get(i));
@@ -427,8 +427,8 @@ public class Compra extends javax.swing.JPanel {
         ServicoVeiculos servico = new ServicoVeiculos();
 
         //String nomeCarro = pesquisarTxt.getText().toUpperCase().substring(0,2) + pesquisarTxt.getText().substring(1);
-        ArrayList<Veiculo> veiculos = servico.buscaVeiculo(pesquisarTxt.getText());
-        DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
+        ArrayList<Carro> veiculos = servico.buscaVeiculo(pesquisarTxt.getText());
+        DefaultListModel<Carro> listaVeiculos = new DefaultListModel();
         listaCarros.setModel(listaVeiculos);
         for (int i = 0; i < veiculos.size(); i++) {
             listaVeiculos.addElement(veiculos.get(i));
@@ -515,8 +515,8 @@ public class Compra extends javax.swing.JPanel {
 
     private void anuciarCarros() {
         ServicoVeiculos servico = new ServicoVeiculos();
-        ArrayList<Veiculo> veiculos = servico.mostraVeiculos();
-        DefaultListModel<Veiculo> listaVeiculos = new DefaultListModel();
+        ArrayList<Carro> veiculos = servico.mostraVeiculos();
+        DefaultListModel<Carro> listaVeiculos = new DefaultListModel();
         listaCarros.setModel(listaVeiculos);
         for (int i = 0; i < veiculos.size(); i++) {
             listaVeiculos.addElement(veiculos.get(i));
@@ -539,7 +539,7 @@ public class Compra extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JList<Veiculo> listaCarros;
+    private javax.swing.JList<Carro> listaCarros;
     private javax.swing.JCheckBox mercedesCheck;
     private javax.swing.JCheckBox mitsubishiCheck;
     private javax.swing.JCheckBox nissanCheck;

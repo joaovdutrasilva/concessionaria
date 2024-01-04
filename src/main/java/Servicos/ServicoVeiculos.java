@@ -1,7 +1,7 @@
 package Servicos;
 
 import Conexao.Conexao;
-import Model.Veiculo;
+import Model.Carro;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -11,9 +11,9 @@ import java.util.Vector;
 
 public class ServicoVeiculos {
 
-    public ArrayList<Veiculo> filtraVeiculo(Vector<String> filtro, String anoMin, String anoMax) {
+    public ArrayList<Carro> filtraVeiculo(Vector<String> filtro, String anoMin, String anoMax) {
         try {
-            ArrayList<Veiculo> retorno = new ArrayList<>();
+            ArrayList<Carro> retorno = new ArrayList<>();
             Connection c = Conexao.obeterConexao();
             String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE "
                     + "anofabricacao >= " + anoMin + " AND anofabricacao <= " + anoMax;
@@ -30,7 +30,7 @@ public class ServicoVeiculos {
             PreparedStatement pesquisar = c.prepareStatement(sql);
             ResultSet resultado = pesquisar.executeQuery();
             while (resultado.next()) {
-                Veiculo veiculo = new Veiculo();
+                Carro veiculo = new Carro();
                 veiculo.setMarca(resultado.getString("marca"));
                 veiculo.setModelo(resultado.getString("modelo"));
                 veiculo.setAnoabricacao(resultado.getInt("anofabricacao"));
@@ -48,15 +48,15 @@ public class ServicoVeiculos {
         }
     }
 
-    public ArrayList<Veiculo> mostraVeiculos() {
+    public ArrayList<Carro> mostraVeiculos() {
         try {
-            ArrayList<Veiculo> retorno = new ArrayList<>();
+            ArrayList<Carro> retorno = new ArrayList<>();
             Connection c = Conexao.obeterConexao();
             String sql = "SELECT * FROM interdisciplinarjbt.veiculo";
             PreparedStatement pesquisar = c.prepareStatement(sql);
             ResultSet resultado = pesquisar.executeQuery();
             while (resultado.next()) {
-                Veiculo veiculo = new Veiculo();
+                Carro veiculo = new Carro();
                 veiculo.setMarca(resultado.getString("marca"));
                 veiculo.setModelo(resultado.getString("modelo"));
                 veiculo.setAnoabricacao(resultado.getInt("anofabricacao"));
@@ -73,15 +73,15 @@ public class ServicoVeiculos {
         }
     }
 
-    public ArrayList<Veiculo> buscaVeiculo(String pesquisa) {
+    public ArrayList<Carro> buscaVeiculo(String pesquisa) {
         try {
-            ArrayList<Veiculo> retorno = new ArrayList<>();
+            ArrayList<Carro> retorno = new ArrayList<>();
             Connection c = Conexao.obeterConexao();
             String sql = "SELECT * FROM interdisciplinarjbt.veiculo WHERE modelo iLIKE '" + pesquisa + "%' OR marca iLIKE '" + pesquisa + "%'";
             PreparedStatement pesquisar = c.prepareStatement(sql);
             ResultSet resultado = pesquisar.executeQuery();
             while (resultado.next()) {
-                Veiculo veiculo = new Veiculo();
+                Carro veiculo = new Carro();
                 veiculo.setMarca(resultado.getString("marca"));
                 veiculo.setModelo(resultado.getString("modelo"));
                 veiculo.setAnoabricacao(resultado.getInt("anofabricacao"));
@@ -98,7 +98,7 @@ public class ServicoVeiculos {
         }
     }
 
-    public void gravarVeiculo(Veiculo dados) {
+    public void gravarVeiculo(Carro dados) {
         try {
             Connection c = Conexao.obeterConexao();
             String sql = "INSERT INTO interdisciplinarjbt.veiculo(marca, modelo, anofabricacao, cor, preco, placa)"

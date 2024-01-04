@@ -1,6 +1,6 @@
 package ViewFuncionario;
 
-import Model.Veiculo;
+import Model.Carro;
 import Servicos.ServicoVeiculos;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -224,7 +224,7 @@ public class AdicionaVeiculo extends javax.swing.JPanel {
     private void finalizarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_finalizarBtnActionPerformed
         if (marcaTxt.getText() != null && modeloTxt.getText() != null && anoTxt.getText() != null
                 && corTxt.getText() != null && precoTxt.getText() != null && placaTxt.getText() != null) {
-            Veiculo dados = new Veiculo(marcaTxt.getText(), modeloTxt.getText(), Integer.parseInt(anoTxt.getText()),
+            Carro dados = new Carro(marcaTxt.getText(), modeloTxt.getText(), Integer.parseInt(anoTxt.getText()),
                     corTxt.getText(), Double.valueOf(precoTxt.getText()), placaTxt.getText());
             ServicoVeiculos sv = new ServicoVeiculos();
             sv.gravarVeiculo(dados);

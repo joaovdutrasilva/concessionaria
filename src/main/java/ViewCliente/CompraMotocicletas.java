@@ -37,6 +37,7 @@ public class CompraMotocicletas extends javax.swing.JPanel {
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/repsol.png"))); // NOI18N
 
         listaMotos.setBackground(new java.awt.Color(51, 51, 51));
+        listaMotos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listaMotos.setForeground(new java.awt.Color(255, 255, 255));
         listaMotos.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
